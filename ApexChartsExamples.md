@@ -1,5 +1,7 @@
 # ApexCharts examples
 
+Example ApexCharts using the sensors provided by this integration.
+
 ### Today's hourly values
 Plot the hourly values for an entire day using the day-ahead values for the current day.
 
