@@ -1,5 +1,5 @@
 # ApexChart: Today's hourly values
-Plot the hourly values for an entire day using the day-ahead values for the current day. Home Assistant sensor values only contain 
+Plot the hourly values for an entire day using the values stored in each sensor's `day_hours` attribute.
 
 ![Graph showing day's hourly values](https://user-images.githubusercontent.com/161006/220595785-2ad31c99-370c-4bb1-be65-ea99a2d543e3.jpg)
 
