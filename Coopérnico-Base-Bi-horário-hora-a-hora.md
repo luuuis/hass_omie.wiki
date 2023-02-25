@@ -1,5 +1,5 @@
 ### Coopérnico Base - Tarifário Bi-horário - preço horário OMIE
-
+![Settings – Home Assistant 2023-02-25 22-49-02](https://user-images.githubusercontent.com/161006/221383106-a95b47ca-0523-4ec5-a16b-2693494fa93d.jpg)
 ```yaml
 template:
   sensor:
