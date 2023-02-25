@@ -1,5 +1,3 @@
-# OMIE Home Assistant Integration Wiki
-
 # Sensors
 * [Coopérnico Base(compra)](./Coopérnico-Base)
   * [Tarifário Simples (opção média diária)](./Coopérnico-Base-Simples-média-dia)
