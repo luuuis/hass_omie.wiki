@@ -1,7 +1,5 @@
 ### Coopérnico Base - Tarifário Bi-horário - preço horário OMIE
 
-<details><summary>configuration.yaml</summary>
-
 ```yaml
 template:
   sensor:
@@ -45,4 +43,3 @@ template:
           {% endfor -%}
           ]
 ```
-</details>
