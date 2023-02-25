@@ -1,4 +1,6 @@
-### Coopérnico Base - Tarifário Simples - média diária OMIE
+### Coopérnico Base - Tarifário Bi-horário - média diária OMIE
+![Settings – Home Assistant 2023-02-25 22-50-33](https://user-images.githubusercontent.com/161006/221383167-b37a6d0a-fb8a-4cac-b0a8-f7fb41ddaf5f.jpg)
+
 
 ```yaml
 template:
