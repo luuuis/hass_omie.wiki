@@ -3,5 +3,5 @@
 
 # Graphs
 * [ApexCharts examples](./ApexChartsExamples)
-  * [Today's hourly values](./ApexChartsTodayDailyValues.md)
-  * [Today's daily average](./ApexChartsTodayDailyValues.md)
+  * [Today's hourly values](./ApexChartsTodayDailyValues)
+  * [Today's daily average](./ApexChartsTodayDailyValues)
