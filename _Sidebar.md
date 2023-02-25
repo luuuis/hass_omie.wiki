@@ -1,5 +1,5 @@
 # Sensors
-* [Coopérnico Base(compra)](./Coopérnico-Base)
+* [Coopérnico Base (compra)](./Coopérnico-Base)
   * [Tarifário Simples (opção média diária)](./Coopérnico-Base-Simples-média-dia)
   * [Tarifário Simples (opção preço horário)](./Coopérnico-Base-Simples-hora-a-hora)
   * [Tarifário Bi-horário (opção média diária)](./Coopérnico-Base-Bi-horário-média-dia)
