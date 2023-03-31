@@ -4,7 +4,7 @@ Plot the mean value for an entire day using the `day_average` attribute of the s
 ![Graph showing day's average values](https://user-images.githubusercontent.com/161006/220597743-a6739437-7b52-4472-b577-69693e32dbd4.jpg)
 
 
-```
+```yaml
 type: custom:apexcharts-card
 update_interval: 30m
 now:
