@@ -27,7 +27,7 @@ template:
         FP: "{{ 0.15 | float  }}"
         TAR_vazio: "{{ -118.5 | float }}"
         TAR_fora_vazio: "{{ -84.2 | float }}"
-        hourly_prices: >
+        day_hours: >
           {% set CGS = 4 -%}
           {% set k = 10 -%}
           {% set FP = 0.15 -%}
