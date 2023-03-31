@@ -25,7 +25,7 @@ template:
         k: "{{ 10 | float }}"
         FP: "{{ 0.15 | float  }}"
         TAR: "{{ -95.8 | float }}"
-        hourly_prices: >
+        day_hours: >
           {% set CGS = 4 -%}
           {% set k = 10 -%}
           {% set FP = 0.15 -%}
