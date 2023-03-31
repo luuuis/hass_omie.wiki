@@ -24,7 +24,7 @@ template:
         k: "{{ 10 | float }}"
         FP: "{{ 0.15 | float  }}"
         TAR: "{{ -95.8 | float }}"
-        hourly_prices: > # for consistency with other sensors
+        day_hours: > # for consistency with other sensors
           {% set CGS = 4 -%}
           {% set k = 10 -%}
           {% set FP = 0.15 -%}
