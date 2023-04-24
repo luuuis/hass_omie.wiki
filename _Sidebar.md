@@ -4,7 +4,7 @@
   * [Simples (opção preço horário)](./Coopérnico-Base-Simples-hora-a-hora)
   * [Bi-horário (opção média diária)](./Coopérnico-Base-Bi-horário-média-dia)
   * [Bi-horário (opção preço horário)](./Coopérnico-Base-Bi-horário-hora-a-hora)
-* [Last 30 days (rolling average)](./Last30Days)
+* [Last 30 days (rolling average)](./Last-30-days-(rolling-average))
 
 # Graphs
 * [ApexCharts examples](./ApexChartsExamples)
