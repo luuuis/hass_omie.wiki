@@ -5,7 +5,9 @@
   * [Bi-horário (opção média diária)](./Coopérnico-Base-Bi-horário-média-dia)
   * [Bi-horário (opção preço horário)](./Coopérnico-Base-Bi-horário-hora-a-hora)
 
-* [Last 30 days (rolling average)](./Last-30-days-(rolling-average))
+* OMIE averages
+  * [Last 30 days (rolling average)](./Last-30-days-(rolling-average))
+  * [Billing period average (month to date)](./Billing period average (month to date))
 
 # Graphing
 * [ApexCharts examples](./ApexChartsExamples)
