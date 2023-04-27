@@ -21,7 +21,7 @@ sql:
                  END) AS start_billing_ts,
                  unixepoch(datetime('now', 'start of day')) AS start_of_day_ts
                FROM (
-                  -- ADJUST HERE AS NECESSARY (e.g. 20 to start billing cycle at midnight on day 21):
+                  -- ⚠️ ADJUST HERE AS NECESSARY (e.g. 20 to start billing cycle at midnight on day 21):
                   SELECT 20 AS billing_offset
               ) cfg) range
       WHERE  statistic_id = 'sensor.omie_spot_price_pt'
