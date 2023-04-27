@@ -7,7 +7,10 @@ sql:
   - name: omie_spot_pt_30d
     unique_id: omie_spot_pt_30_day_rolling_average
     query: >
-      SELECT datetime(min(start_ts), 'unixepoch') as start, datetime(max(start_ts), 'unixepoch') as end, round(avg(s.mean), 2) as mean
+      SELECT datetime(min(start_ts), 'unixepoch') AS start,
+             datetime(max(start_ts), 'unixepoch') AS end,
+             count(1) AS measurement_count,
+             round(avg(s.mean), 2) AS mean
       FROM   statistics s JOIN statistics_meta m ON s.metadata_id = m.id
       WHERE  statistic_id = 'sensor.omie_spot_price_pt'
         AND  start_ts >= unixepoch(datetime('now', 'start of day', '-30 days'))
