@@ -7,7 +7,7 @@
 
 * OMIE averages
   * [Last 30 days (rolling average)](./Last-30-days-(rolling-average))
-  * [Billing period average (month to date)](./Billing period average (month to date))
+  * [Billing period average (month to date)](./Billing-period-average-(month-to-date))
 
 # Graphing
 * [ApexCharts examples](./ApexChartsExamples)
