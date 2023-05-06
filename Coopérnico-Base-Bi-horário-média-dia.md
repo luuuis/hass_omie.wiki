@@ -6,43 +6,67 @@
 template:
   sensor:
     - unique_id: coopernico_daily_price_bihorario
-      unit_of_measurement: 'EUR/MWh'
+      unit_of_measurement: '€/MWh'
       state_class: measurement
       state: >
-        {% set PM = state_attr('sensor.omie_spot_price_pt', 'day_average')|float -%}
-        {% set MAJ = state_attr('sensor.omie_adjustment_price_pt', 'day_average')|float -%}
+        {% set PM = state_attr('sensor.omie_spot_price_pt', 'today_average') -%}
+        {% set MAJ = state_attr('sensor.omie_adjustment_price_pt', 'today_average') -%}
         {% set CGS = 4 -%}
         {% set k = 10 -%}
         {% set FP = 0.15 -%}
         {% set TAR_vazio = -118.5 -%}
         {% set TAR_fora_vazio = -84.2 -%}
         {% set TAR = TAR_vazio if now().hour < 8 or now().hour > 21 else TAR_fora_vazio -%}
-
+        
         {{((PM + CGS + k)*(1 + FP) + MAJ + TAR) | round(2) }}
       attributes:
         friendly_name: "Coopérnico €/kWh em bi-horário (média dia)"
         formula: "(PM+CGS+K)*(1+FP)+MIBEL+TAR"
-        PM: "{{ state_attr('sensor.omie_spot_price_pt', 'day_average')|float }}"
-        MIBEL: "{{ state_attr('sensor.omie_adjustment_price_pt', 'day_average')|float }}"
+        PM: "{{ state_attr('sensor.omie_spot_price_pt', 'today_average') }}"
+        MIBEL: "{{ state_attr('sensor.omie_adjustment_price_pt', 'today_average') }}"
         CGS: "{{ 4 | float }}"
         k: "{{ 10 | float }}"
         FP: "{{ 0.15 | float  }}"
         TAR_vazio: "{{ -118.5 | float }}"
         TAR_fora_vazio: "{{ -84.2 | float }}"
-        day_hours: >
-          {% set CGS = 4 -%}
-          {% set k = 10 -%}
-          {% set FP = 0.15 -%}
-          {% set TAR_vazio = -118.5 -%}
-          {% set TAR_fora_vazio = -84.2 -%}
-          {% set PM = state_attr('sensor.omie_spot_price_pt', 'day_average') -%}
-          {% set MAJ = state_attr('sensor.omie_adjustment_price_pt', 'day_average') -%}
-          
-          [
-          {% for h in range(0, 24) -%}
-            {% set TAR = TAR_vazio if h < 8 or h > 21 else TAR_fora_vazio -%}
-          
-            {{((PM + CGS + k)*(1 + FP) + MAJ + TAR) | round(2) }},
-          {% endfor -%}
-          ]
+        today_hours: >
+            {% set PM = state_attr('sensor.omie_spot_price_pt', 'today_average') -%}
+            {% set MAJ = state_attr('sensor.omie_adjustment_price_pt', 'today_average') -%}
+            {% set CGS = 4 -%}
+            {% set k = 10 -%}
+            {% set FP = 0.15 -%}
+            {% set TAR_vazio = -118.5 -%}
+            {% set TAR_fora_vazio = -84.2 -%}
+            
+            {% set ns = namespace(hourly_data=[]) %}
+            {% for h, PM_h in state_attr('sensor.omie_spot_price_pt', 'today_hours').items() -%}
+              {% set TAR = TAR_vazio if h.hour < 8 or h.hour > 21 else TAR_fora_vazio -%}
+              {% if PM_h == None %}
+                {% set price=PM_h %}
+              {% else %}
+                {% set price=((PM + CGS + k)*(1 + FP) + MAJ + TAR) | round(2) %}
+              {% endif %}
+              {% set ns.hourly_data=ns.hourly_data + [(h.isoformat(), price)] %}
+            {% endfor -%}
+            {{ dict(ns.hourly_data) }}
+        tomorrow_hours: >
+            {% set PM = state_attr('sensor.omie_spot_price_pt', 'tomorrow_average') -%}
+            {% set MAJ = state_attr('sensor.omie_adjustment_price_pt', 'tomorrow_average') -%}
+            {% set CGS = 4 -%}
+            {% set k = 10 -%}
+            {% set FP = 0.15 -%}
+            {% set TAR_vazio = -118.5 -%}
+            {% set TAR_fora_vazio = -84.2 -%}
+
+            {% set ns = namespace(hourly_data=[]) %}
+            {% for h, PM_h in state_attr('sensor.omie_spot_price_pt', 'tomorrow_hours').items() -%}
+              {% set TAR = TAR_vazio if h.hour < 8 or h.hour > 21 else TAR_fora_vazio -%}
+              {% if PM_h == None  %}
+                {% set price=PM_h %}
+              {% else %}
+                {% set price=((PM + CGS + k)*(1 + FP) + MAJ + TAR) | round(2) %}
+              {% endif %}
+              {% set ns.hourly_data=ns.hourly_data + [(h.isoformat(), price)] %}
+            {% endfor -%}
+            {{ dict(ns.hourly_data) }}
 ```
