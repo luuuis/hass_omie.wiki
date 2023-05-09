@@ -1,4 +1,4 @@
-![Settings – Home Assistant 2023-04-27 14-27-31](https://user-images.githubusercontent.com/161006/234876557-e62c4e74-5fde-4476-aba6-9847d455aa5f.jpg)
+![Settings – Home Assistant 2023-04-27 14-27-31](https://github.com/luuuis/hass_omie/assets/161006/c21a1769-0212-4f52-8813-0d8a00b56558)
 
 We use the [SQL Integration](https://www.home-assistant.io/integrations/sql/) to calculate the current month's average from Home Assistant's Long Term Statistics.
 
@@ -28,5 +28,5 @@ sql:
         AND  start_ts >= range.start_billing_ts
         AND  start_ts < range.start_of_day_ts;
     column: 'mean'
-    unit_of_measurement: 'EUR/MWh'
+    unit_of_measurement: '€/MWh'
 ```
