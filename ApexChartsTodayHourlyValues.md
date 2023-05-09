@@ -10,7 +10,7 @@ now:
   show: true
 span:
   start: day
-graph_span: 24h
+graph_span: 1d
 all_series_config:
   stroke_width: 1
   type: line
