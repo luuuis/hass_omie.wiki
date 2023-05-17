@@ -1,5 +1,5 @@
 # ApexChart: Today's hourly values
-Plot the hourly values for an entire day using the values stored in each sensor's `day_hours` attribute.
+Plot the hourly values for an entire day using the values stored in each sensor's `today_hours` or `tomorrow_hours` attribute.
 
 ![Graph showing day's hourly values](https://user-images.githubusercontent.com/161006/220595785-2ad31c99-370c-4bb1-be65-ea99a2d543e3.jpg)
 
@@ -21,8 +21,8 @@ all_series_config:
   show:
     extremas: true
     legend_value: false
-  data_generator: >
-    return entity.attributes.day_hours.map((price, hour) => [ new Date(new Date().setHours(hour, 0, 0, 0)), price ])
+    data_generator: |
+      return Object.entries(entity.attributes.today_hours).map([isoDateStr, price] => [ new Date(isoDateStr), price ])
 series:
   - entity: sensor.omie_spot_price_pt
     name: Hourly price
