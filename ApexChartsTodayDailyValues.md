@@ -1,5 +1,5 @@
 # ApexChart: Today's daily average
-Plot the mean value for an entire day using the `day_average` attribute of the sensor.
+Plot the mean value for an entire day using the `today_average` attribute of the sensor.
 
 ![Graph showing day's average values](https://user-images.githubusercontent.com/161006/220597743-a6739437-7b52-4472-b577-69693e32dbd4.jpg)
 
@@ -21,10 +21,10 @@ all_series_config:
     duration: 1h
 series:
   - entity: sensor.omie_spot_price_pt
-    attribute: day_average
+    attribute: today_average
     name: Daily price
   - entity: sensor.omie_adjustment_price_pt
-    attribute: day_average
+    attribute: today_average
     name: Daily adjustment
 yaxis:
   - id: price
