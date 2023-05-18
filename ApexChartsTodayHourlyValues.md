@@ -22,7 +22,7 @@ all_series_config:
     extremas: true
     legend_value: false
     data_generator: |
-      return Object.entries(entity.attributes.today_hours).map([isoDateStr, price] => [ new Date(isoDateStr), price ])
+      return Object.entries(entity.attributes.today_hours).map(([dateString, price]) => [ new Date(dateString), price ])
 series:
   - entity: sensor.omie_spot_price_pt
     name: Hourly price
