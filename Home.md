@@ -10,7 +10,7 @@ prices.
     * Coopérnico Base ([Simples](./Coopérnico-Base-Simples) | [Bi-horário](./Coopérnico-Base-Bi-horário))
     * Luzboa SPOT BTN ([Simples](./Luzboa-SPOT-BTN-Simples) | [Bi-horário](./Luzboa-SPOT-BTN-Bi-horário))
 * Venda de excedente UPAC
-    * [Luzboa Excedente (Indexado)](./Luzboa-excedente-indexado.md)
+    * [Luzboa Excedente (Indexado)](./Luzboa-excedente-indexado)
 
 ## Médias OMIE
 
