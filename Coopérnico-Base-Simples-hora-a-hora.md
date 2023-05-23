@@ -17,7 +17,7 @@ template:
         {% set TAR = -95.8 -%}
         {{((PM + CGS + k)*(1 + FP) + MAJ + TAR) | round(2) }}
       attributes:
-        friendly_name: "Coopérnico €/kWh em simples (hora a hora)"
+        friendly_name: "Coopérnico €/MWh em simples (hora a hora)"
         formula: "(PM+CGS+K)*(1+FP)+MIBEL+TAR"
         PM: "{{ states('sensor.omie_spot_price_pt')|float }}"
         MIBEL: "{{ states('sensor.omie_adjustment_price_pt')|float }}"
