@@ -1,6 +1,6 @@
-### Coopérnico Base - Tarifário Simples - preço horário OMIE
+### Coopérnico Base - Tarifário Simples
 
-![Settings – Home Assistant 2023-02-25 22-52-12](https://user-images.githubusercontent.com/161006/221383214-ba810eba-c9c2-47b9-a3c9-017981577690.jpg)
+![Screenshot: Coopérnico Base Simples](https://github.com/luuuis/hass_omie/assets/161006/65d93e89-3bb0-4d5e-b874-4b0b9d570432)
 
 ```yaml
 template:
@@ -15,16 +15,17 @@ template:
         {% set k = 10 -%}
         {% set FP = 0.15 -%}
         {% set TAR = -95.8 -%}
-        {{((PM + CGS + k)*(1 + FP) + MAJ + TAR) | round(2) }}
+        
+        {{ ((PM + CGS + k)*(1 + FP) + MAJ + TAR) | round(2) }}
       attributes:
-        friendly_name: "Coopérnico €/MWh em simples (hora a hora)"
+        friendly_name: "Coopérnico Base (tarifário simples)"
         formula: "(PM+CGS+K)*(1+FP)+MIBEL+TAR"
         PM: "{{ states('sensor.omie_spot_price_pt')|float }}"
         MIBEL: "{{ states('sensor.omie_adjustment_price_pt')|float }}"
-        CGS: "{{ 4 | float }}"
-        k: "{{ 10 | float }}"
-        FP: "{{ 0.15 | float  }}"
-        TAR: "{{ -95.8 | float }}"
+        CGS: "{{ 4 }}"
+        k: "{{ 10 }}"
+        FP: "{{ 0.15 }}"
+        TAR: "{{ -95.8 }}"
         today_hours: >
           {% set CGS = 4 -%}
           {% set k = 10 -%}

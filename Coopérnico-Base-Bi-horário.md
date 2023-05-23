@@ -1,5 +1,7 @@
-### Coopérnico Base - Tarifário Bi-horário - preço horário OMIE
-![Settings – Home Assistant 2023-02-25 22-49-02](https://user-images.githubusercontent.com/161006/221383106-a95b47ca-0523-4ec5-a16b-2693494fa93d.jpg)
+### Coopérnico Base - Tarifário Bi-horário (ciclo diário)
+
+![Screenshot: Coopérnico Base Bi-horário](https://github.com/luuuis/hass_omie/assets/161006/ffedb3b7-a27d-4b8b-b936-ed99904ba88c)
+
 ```yaml
 template:
   sensor:
@@ -16,9 +18,9 @@ template:
         {% set TAR_fora_vazio = -84.2 -%}
         {% set TAR = TAR_vazio if now().hour < 8 or now().hour > 21 else TAR_fora_vazio -%}
         
-        {{((PM + CGS + k)*(1 + FP) + MAJ + TAR) | round(2) }}
+        {{ ((PM + CGS + k)*(1 + FP) + MAJ + TAR) | round(2) }}
       attributes:
-        friendly_name: "Coopérnico €/MWh em bi-horário (hora a hora)"
+        friendly_name: "Coopérnico Base (tarifário bi-horário)"
         formula: "(PM+CGS+K)*(1+FP)+MIBEL+TAR"
         PM: "{{ states('sensor.omie_spot_price_pt')|float }}"
         MIBEL: "{{ states('sensor.omie_adjustment_price_pt')|float }}"
