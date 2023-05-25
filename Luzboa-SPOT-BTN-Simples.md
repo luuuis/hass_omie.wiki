@@ -1,6 +1,6 @@
 ### Luzboa SPOT BTN - Tarifário Simples
 
-inserir imagem
+![Screenshot: Luzboa SPOT BTN Simples](https://github.com/luuuis/hass_omie/assets/161006/57fd7642-15ba-4f3d-9536-917b05b4f2a9)
 
 ```yaml
 template:

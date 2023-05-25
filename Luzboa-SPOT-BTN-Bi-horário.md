@@ -1,5 +1,7 @@
 ### Luzboa SPOT BTN - Tarifário Bi-horário (ciclo diário)
 
+![Screenshot: Luzboa SPOT BTN Bi-horário](https://github.com/luuuis/hass_omie/assets/161006/dc3dbf34-6895-426f-813a-80cb51d8f64a)
+
 ```yaml
 template:
   sensor:
