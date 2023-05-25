@@ -125,7 +125,7 @@ cards:
         show:
           extremas: true
           legend_value: false
-      - entity: sensor.template_luzboa_daily_excess_price
+      - entity: sensor.template_luzboa_excedente_indexado
         name: Sell
         yaxis_id: price
         type: line
@@ -200,7 +200,7 @@ cards:
         show:
           extremas: true
           legend_value: false
-      - entity: sensor.template_luzboa_daily_excess_price
+      - entity: sensor.template_luzboa_excedente_indexado
         name: Sell
         yaxis_id: price
         type: line
