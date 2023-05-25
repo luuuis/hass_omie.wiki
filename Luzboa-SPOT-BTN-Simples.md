@@ -43,7 +43,7 @@ template:
           {% set TEPAi = state_attr(this.entity_id, 'TEPAi') | float(default=0) -%}
             
           {% set ns = namespace(hourly_data=[]) %}
-          {% for h in state_attr('sensor.omie_spot_price_pt', 'tomorrow_hours') -%}
+          {% for h in state_attr('sensor.omie_spot_price_pt', 'today_hours') -%}
             {% set price=((PFC*(1+PT))*FA+(CG)+(TEPAi)) | round(2) %}
             {% set ns.hourly_data=ns.hourly_data + [(h.isoformat(), price)] %}
           {% endfor -%}
