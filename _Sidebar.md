@@ -1,7 +1,7 @@
 # Tarifários Portugal 
 
 # Sensors
-* [Tarifários Portugal](./Tarifários%20Portugal.md)
+* [Tarifários Portugal](./Tarifários-Portugal)
 * [OMIE 30 days rolling average](./Last-30-days-(rolling-average))
 * [OMIE month to date average](./Billing-period-average-(month-to-date))
 
