@@ -7,10 +7,22 @@ right for tomorrow's energy graph.
 
 ### Requirements
 
-[RomRider/apexcharts-card](https://github.com/RomRider/apexcharts-card) for the graphs.
+1. [RomRider/apexcharts-card](https://github.com/RomRider/apexcharts-card) to render the graphs.
 
-[bramkragten/swipe-card](https://github.com/bramkragten/swipe-card) (optional) to allow swiping between the graphs. If
+2. [bramkragten/swipe-card](https://github.com/bramkragten/swipe-card) (optional) to allow swiping between the graphs. If
 this is not installed then each `type: custom:apexcharts-card` should be added separately in the dashboard.
+
+3. [oziee/ha-solcast-solar](https://github.com/oziee/ha-solcast-solar) for the solar forecast.
+
+4. Additional sensors not provided by OMIE Home Assistant:
+   - `sensor.MY_SOLAR_AC_POWER`: solar panels production (`W`).
+   - `sensor.MY_HOME_CONSUMPTION`: your home's electricity consumption (`W`).
+   - `sensor.MY_ELECTRICITY_PURCHASE_PRICE`: electricity purchase price (`€/MWh`). Examples in [Tarifários Portugal]( https://github.com/luuuis/hass_omie/wiki/Tarifários-Portugal).
+   - `sensor.MY_ELECTRICITY_SALE_PRICE`: electricity purchase price (`€/MWh`). Examples in [Tarifários Portugal](https://github.com/luuuis/hass_omie/wiki/Tarifários-Portugal).
+   - `sensor.sensor.solcast_forecast_today`: provided by [oziee/ha-solcast-solar](https://github.com/oziee/ha-solcast-solar)
+   - `sensor.sensor.solcast_forecast_tomorrow`: provided by [oziee/ha-solcast-solar](https://github.com/oziee/ha-solcast-solar)
+   
+   All are optional but you will have to remove any missing sensors from the YAML. 
 
 ### Dashboard YAML
 
@@ -39,7 +51,7 @@ cards:
         dropShadow:
           enabled: true
     series:
-      - entity: sensor.solar_ac_power
+      - entity: sensor.MY_SOLAR_AC_POWER
         name: Solar
         yaxis_id: power
         type: area
@@ -48,7 +60,7 @@ cards:
         unit: kW
         show:
           legend_value: false
-      - entity: sensor.template_home_consumption
+      - entity: sensor.MY_HOME_CONSUMPTION
         name: Load
         yaxis_id: power
         type: area
@@ -57,7 +69,7 @@ cards:
         unit: kW
         show:
           legend_value: false
-      - entity: sensor.template_coopernico_spot_price_bihorario
+      - entity: sensor.MY_ELECTRICITY_PURCHASE_PRICE
         name: Buy
         yaxis_id: price
         type: line
@@ -66,7 +78,7 @@ cards:
         show:
           extremas: true
           legend_value: false
-      - entity: sensor.template_luzboa_excedente_indexado
+      - entity: sensor.MY_ELECTRICITY_SALE_PRICE
         name: Sell
         yaxis_id: price
         type: line
@@ -98,7 +110,7 @@ cards:
         func: avg
         duration: 15m
     series:
-      - entity: sensor.solar_ac_power
+      - entity: sensor.MY_SOLAR_AC_POWER
         name: Solar
         yaxis_id: power
         fill_raw: 'null'
@@ -106,7 +118,7 @@ cards:
         unit: kW
         show:
           legend_value: false
-      - entity: sensor.template_home_consumption
+      - entity: sensor.MY_HOME_CONSUMPTION
         name: Load
         yaxis_id: power
         fill_raw: zero
@@ -114,7 +126,7 @@ cards:
         unit: kW
         show:
           legend_value: false
-      - entity: sensor.template_coopernico_spot_price_bihorario
+      - entity: sensor.MY_ELECTRICITY_PURCHASE_PRICE
         name: Buy
         yaxis_id: price
         type: line
@@ -125,7 +137,7 @@ cards:
         show:
           extremas: true
           legend_value: false
-      - entity: sensor.template_luzboa_excedente_indexado
+      - entity: sensor.MY_ELECTRICITY_SALE_PRICE
         name: Sell
         yaxis_id: price
         type: line
@@ -188,7 +200,7 @@ cards:
         func: avg
         duration: 15m
     series:
-      - entity: sensor.template_coopernico_spot_price_bihorario
+      - entity: sensor.MY_ELECTRICITY_PURCHASE_PRICE
         name: Buy
         yaxis_id: price
         type: line
@@ -200,7 +212,7 @@ cards:
         show:
           extremas: true
           legend_value: false
-      - entity: sensor.template_luzboa_excedente_indexado
+      - entity: sensor.MY_ELECTRICITY_SALE_PRICE
         name: Sell
         yaxis_id: price
         type: line
