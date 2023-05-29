@@ -1,5 +1,7 @@
 ### Coopérnico compra de excedentes de UPAC
 
+![Screenshot: Coopérnico compra de excedentes de UPAC](https://github.com/luuuis/hass_omie/assets/161006/b97a3c02-5ec1-4d2b-928b-bfc764ac18f6)
+
 ```yaml
 template:
   sensor:
