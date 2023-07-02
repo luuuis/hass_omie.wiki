@@ -34,8 +34,8 @@ template:
         FA: "{{ 1.02 }}"
         PT: "{{ 0.1507 }}"
         CG: "{{ 5 }}"
-        TAR_vazio: "{{ -118.5 }}"
-        TAR_fora_vazio: "{{ -84.2 }}"
+        TAR_vazio: "{{ -34.9 }}"
+        TAR_fora_vazio: "{{ -0.5 }}"
         TEPAi: "{{ state_attr(this.entity_id, 'TAR_vazio') if now().hour < 8 or now().hour > 21 else state_attr(this.entity_id, 'TAR_fora_vazio') }}"
         today_hours: >
           {% set PMD = state_attr('sensor.omie_spot_price_pt', 'today_average') -%}

@@ -14,8 +14,8 @@ template:
         {% set CGS = 4 -%}
         {% set k = 10 -%}
         {% set FP = 0.15 -%}
-        {% set TAR_vazio = -118.5 -%}
-        {% set TAR_fora_vazio = -84.2 -%}
+        {% set TAR_vazio = -34.9 -%}
+        {% set TAR_fora_vazio = -0.5 -%}
         {% set TAR = TAR_vazio if now().hour < 8 or now().hour > 21 else TAR_fora_vazio -%}
         
         {{ ((PM + CGS + k)*(1 + FP) + MAJ + TAR) | round(2) }}
@@ -27,14 +27,14 @@ template:
         CGS: "{{ 4 | float }}"
         k: "{{ 10 | float }}"
         FP: "{{ 0.15 | float  }}"
-        TAR_vazio: "{{ -118.5 | float }}"
-        TAR_fora_vazio: "{{ -84.2 | float }}"
+        TAR_vazio: "{{ -34.9 | float }}"
+        TAR_fora_vazio: "{{ -0.5 | float }}"
         today_hours: >
             {% set CGS = 4 -%}
             {% set k = 10 -%}
             {% set FP = 0.15 -%}
-            {% set TAR_vazio = -118.5 -%}
-            {% set TAR_fora_vazio = -84.2 -%}
+            {% set TAR_vazio = -34.9 -%}
+            {% set TAR_fora_vazio = -0.5 -%}
             
             {% set ns = namespace(hourly_data=[]) %}
             {% for h, PM in state_attr('sensor.omie_spot_price_pt', 'today_hours').items() -%}
@@ -53,8 +53,8 @@ template:
             {% set CGS = 4 -%}
             {% set k = 10 -%}
             {% set FP = 0.15 -%}
-            {% set TAR_vazio = -118.5 -%}
-            {% set TAR_fora_vazio = -84.2 -%}
+            {% set TAR_vazio = -34.9 -%}
+            {% set TAR_fora_vazio = -0.5 -%}
 
             {% set ns = namespace(hourly_data=[]) %}
             {% for h, PM in state_attr('sensor.omie_spot_price_pt', 'tomorrow_hours').items() -%}

@@ -14,7 +14,7 @@ template:
         {% set CGS = 4 -%}
         {% set k = 10 -%}
         {% set FP = 0.15 -%}
-        {% set TAR = -95.8 -%}
+        {% set TAR = -12.1 -%}
         
         {{ ((PM + CGS + k)*(1 + FP) + MAJ + TAR) | round(2) }}
       attributes:
@@ -25,12 +25,12 @@ template:
         CGS: "{{ 4 }}"
         k: "{{ 10 }}"
         FP: "{{ 0.15 }}"
-        TAR: "{{ -95.8 }}"
+        TAR: "{{ -12.1 }}"
         today_hours: >
           {% set CGS = 4 -%}
           {% set k = 10 -%}
           {% set FP = 0.15 -%}
-          {% set TAR = -95.8 -%}
+          {% set TAR = -12.1 -%}
           
           {% set ns = namespace(hourly_data=[]) %}
           {% for h, PM in state_attr('sensor.omie_spot_price_pt', 'today_hours').items() -%}
@@ -48,7 +48,7 @@ template:
           {% set CGS = 4 -%}
           {% set k = 10 -%}
           {% set FP = 0.15 -%}
-          {% set TAR = -95.8 -%}
+          {% set TAR = -12.1 -%}
 
           {% set ns = namespace(hourly_data=[]) %}
           {% for h, PM in state_attr('sensor.omie_spot_price_pt', 'tomorrow_hours').items() -%}
