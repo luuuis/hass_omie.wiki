@@ -12,6 +12,8 @@ sql:
              datetime(min(start_ts), 'unixepoch') AS oldest_measurement,
              datetime(max(start_ts), 'unixepoch') AS newest_measurement,
              count(1) AS measurement_count,
+             round(avg(CASE WHEN strftime('%H', datetime(s.start_ts, 'unixepoch')) < '08' OR strftime('%H', datetime(s.start_ts, 'unixepoch')) >= '22' THEN s.mean ELSE NULL END), 2) AS mean_vazio,
+             round(avg(CASE WHEN strftime('%H', datetime(s.start_ts, 'unixepoch')) < '08' OR strftime('%H', datetime(s.start_ts, 'unixepoch')) >= '22' THEN NULL ELSE s.mean END), 2) AS mean_fora_vazio,
              round(avg(s.mean), 2) AS mean
       FROM   statistics s JOIN statistics_meta m ON s.metadata_id = m.id, (
                SELECT
