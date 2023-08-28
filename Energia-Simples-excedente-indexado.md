@@ -11,7 +11,7 @@ template:
           {% set POMIEh = states('sensor.omie_spot_price_pt')|float -%}
           {{ [POMIEh - K1, 0] | max | round(2) }}
       attributes:
-        friendly_name: "Luzboa excedente (indexado)"
+        friendly_name: "Energia Simples excedente (indexado)"
         formula: "POMIE(h) - K1"
         POMIEh: "{{ state('sensor.omie_spot_price_pt') }}"
         K1: 10
