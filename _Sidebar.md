@@ -11,4 +11,4 @@
 * [Yesterday/Today/Tomorrow](./ApexChartsYesterdayTodayTomorrow)
 
 # Problemas
-* [Interpretação OMIE](./Problemas-interpretação-OMIE-mercado-diário.md)
+* [Interpretação OMIE](Problemas-interpretação-OMIE-mercado-diário)

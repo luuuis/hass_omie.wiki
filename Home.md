@@ -29,4 +29,4 @@ Tabela não-exaustiva dos tarifários indexados em Portugal.
     * [Today's daily average](./ApexChartsTodayDailyValues)
 
 ## Problemas
-* [Interpretação OMIE](./Problemas-interpretação-OMIE-mercado-diário.md)
+* [Interpretação OMIE](./Problemas-interpretação-OMIE-mercado-diário)
