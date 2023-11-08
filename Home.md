@@ -27,3 +27,6 @@ Tabela não-exaustiva dos tarifários indexados em Portugal.
 * [ApexCharts examples](./ApexChartsExamples)
     * [Today's hourly values](./ApexChartsTodayHourlyValues)
     * [Today's daily average](./ApexChartsTodayDailyValues)
+
+## Problemas
+* [Interpretação OMIE](./Problemas-interpretação-OMIE-mercado-diário.md)

@@ -9,3 +9,6 @@
 * [Today's hourly values](./ApexChartsTodayHourlyValues)
 * [Today's daily average](./ApexChartsTodayDailyValues)
 * [Yesterday/Today/Tomorrow](./ApexChartsYesterdayTodayTomorrow)
+
+# Problemas
+* [Interpretação OMIE](./Problemas-interpretação-OMIE-mercado-diário.md)
