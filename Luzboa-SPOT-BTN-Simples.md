@@ -34,7 +34,7 @@ template:
         FA: "{{ 1.02 }}"
         PT: "{{ 0.1507 }}"
         CG: "{{ 5 }}"
-        TEPAi: "{{ -12.10 }}"
+        TEPAi: "{{ -12.1 if now().date().isoformat() < '2024-01-01' else 36.50 }}"
         today_hours: >
           {% set PMD = state_attr('sensor.omie_spot_price_pt', 'today_average') -%}
           {% set MIBEL = state_attr('sensor.omie_adjustment_price_pt', 'today_average') -%}
