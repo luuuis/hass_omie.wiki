@@ -28,8 +28,8 @@ template:
       attributes:
         friendly_name: "Luzboa SPOT BTN (tarifário simples)"
         formula: (ER*PFC*(1+PT)*FA)+(ER*CG)+(ER*TEPAi)
-        PMD: "{{ state_attr('sensor.omie_spot_price_pt', 'today_average') | float(default=0) }}"
-        MIBEL: "{{ state_attr('sensor.omie_adjustment_price_pt', 'today_average') | float(default=0) }}"
+        PMD: "{{ state_attr('sensor.omie_spot_price_pt', 'today_average') }}"
+        MIBEL: "{{ state_attr('sensor.omie_adjustment_price_pt', 'today_average') }}"
         Desvios: "{{ 0 }}"
         SAJ: "{{ 4 }}"
         FA: "{{ 1.02 }}"
@@ -59,7 +59,7 @@ template:
           {{ dict(ns.hourly_data) }}
         tomorrow_hours: >
           {% set PMD = state_attr('sensor.omie_spot_price_pt', 'tomorrow_average') -%}
-          {% set MIBEL = state_attr('sensor.omie_adjustment_price_pt', 'tomorrow_average') -%}
+          {% set MIBEL = state_attr('sensor.omie_adjustment_price_pt', 'tomorrow_average') | float(0) -%}
           {% set Desvios = state_attr(this.entity_id, 'Desvios') -%}
           {% set SAJ = state_attr(this.entity_id, 'SAJ') -%}
           {% set FA = state_attr(this.entity_id, 'FA')-%}
