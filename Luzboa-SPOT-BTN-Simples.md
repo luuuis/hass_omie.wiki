@@ -7,6 +7,7 @@ template:
   sensor:
     - unique_id: luzboa_spot_btn_simples
       unit_of_measurement: '€/MWh'
+      availability: "{{ state_attr('sensor.omie_spot_price_pt', 'today_average') != None and state_attr('sensor.omie_adjustment_price_pt', 'today_average') != None }}"
       state_class: measurement
       state: >
         {% set PMD = state_attr(this.entity_id, 'PMD') -%}

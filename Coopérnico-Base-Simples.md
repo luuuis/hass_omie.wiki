@@ -7,6 +7,7 @@ template:
   sensor:
     - unique_id: coopernico_spot_price_simples
       unit_of_measurement: '€/MWh'
+      availability: "{{ has_value('sensor.omie_spot_price_pt') and has_value('sensor.omie_adjustment_price_pt') }}"
       state_class: measurement
       state: >
         {% set PM = states('sensor.omie_spot_price_pt')|float -%}
