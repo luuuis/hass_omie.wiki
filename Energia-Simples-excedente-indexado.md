@@ -13,7 +13,7 @@ template:
       attributes:
         friendly_name: "Energia Simples excedente (indexado)"
         formula: "POMIE(h) - K1"
-        POMIEh: "{{ state('sensor.omie_spot_price_pt') }}"
+        POMIEh: "{{ states('sensor.omie_spot_price_pt') }}"
         K1: 10
         today_hours: >
             {% set K1 = 10 -%}
