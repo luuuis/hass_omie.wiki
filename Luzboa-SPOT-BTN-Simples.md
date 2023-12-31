@@ -65,7 +65,7 @@ template:
           {% set FA = state_attr(this.entity_id, 'FA')-%}
           {% set PT = state_attr(this.entity_id, 'PT') -%}
           {% set CG = state_attr(this.entity_id, 'CG') -%}
-          {% set TEPAi = state_attr(this.entity_id, 'TEPAi') -%}
+          {% set TEPAi = -12.1 if now().date().isoformat() < '2023-12-31' else 36.50 -%}
 
           {% set ns = namespace(hourly_data=[]) %}
           {% for h in state_attr('sensor.omie_spot_price_pt', 'tomorrow_hours') -%}

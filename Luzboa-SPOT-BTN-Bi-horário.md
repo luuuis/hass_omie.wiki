@@ -74,7 +74,9 @@ template:
               {% set price=None %}
             {% else %}
               {% set PFC = PMD + MIBEL + Desvios + SAJ -%}
-              {% set TEPAi = state_attr(this.entity_id, 'TAR_vazio') if h.hour < 8 or h.hour > 21 else state_attr(this.entity_id, 'TAR_fora_vazio') -%}
+              {% set TAR_vazio = -34.9 if now().date().isoformat() < '2023-12-31' else 9.2 -%}
+              {% set TAR_fora_vazio = -0.5 if now().date().isoformat() < '2023-12-31' else 50.2 -%}
+              {% set TEPAi = TAR_vazio if h.hour < 8 or h.hour > 21 else TAR_fora_vazio -%}
               {% set price=((PFC*(1+PT))*FA+(CG)+(TEPAi)) | round(2) %}
             {% endif %}
             {% set ns.hourly_data=ns.hourly_data + [(h.isoformat(), price)] %}
