@@ -35,7 +35,7 @@ template:
         FA: "{{ 1.02 }}"
         PT: "{{ 0.1507 }}"
         CG: "{{ 5 }}"
-        TEPAi: "{{ -12.1 if now().date().isoformat() < '2024-01-01' else 36.50 }}"
+        TEPAi: "{{ 36.50 }}"
         today_hours: >
           {% set PMD = state_attr('sensor.omie_spot_price_pt', 'today_average') -%}
           {% set MIBEL = state_attr('sensor.omie_adjustment_price_pt', 'today_average') -%}
@@ -65,7 +65,7 @@ template:
           {% set FA = state_attr(this.entity_id, 'FA')-%}
           {% set PT = state_attr(this.entity_id, 'PT') -%}
           {% set CG = state_attr(this.entity_id, 'CG') -%}
-          {% set TEPAi = -12.1 if now().date().isoformat() < '2023-12-31' else 36.50 -%}
+          {% set TEPAi = 36.50 -%}
 
           {% set ns = namespace(hourly_data=[]) %}
           {% for h in state_attr('sensor.omie_spot_price_pt', 'tomorrow_hours') -%}

@@ -35,8 +35,8 @@ template:
         FA: "{{ 1.02 }}"
         PT: "{{ 0.1507 }}"
         CG: "{{ 5 }}"
-        TAR_vazio: "{{ -34.9 if now().date().isoformat() < '2024-01-01' else 9.2 }}"
-        TAR_fora_vazio: "{{ -0.5 if now().date().isoformat() < '2024-01-01' else 50.2 }}"
+        TAR_vazio: "{{ 9.2 }}"
+        TAR_fora_vazio: "{{ 50.2 }}"
         TEPAi: "{{ state_attr(this.entity_id, 'TAR_vazio') if now().hour < 8 or now().hour > 21 else state_attr(this.entity_id, 'TAR_fora_vazio') }}"
         today_hours: >
           {% set PMD = state_attr('sensor.omie_spot_price_pt', 'today_average') -%}
@@ -74,8 +74,8 @@ template:
               {% set price=None %}
             {% else %}
               {% set PFC = PMD + MIBEL + Desvios + SAJ -%}
-              {% set TAR_vazio = -34.9 if now().date().isoformat() < '2023-12-31' else 9.2 -%}
-              {% set TAR_fora_vazio = -0.5 if now().date().isoformat() < '2023-12-31' else 50.2 -%}
+              {% set TAR_vazio = 9.2 -%}
+              {% set TAR_fora_vazio = 50.2 -%}
               {% set TEPAi = TAR_vazio if h.hour < 8 or h.hour > 21 else TAR_fora_vazio -%}
               {% set price=((PFC*(1+PT))*FA+(CG)+(TEPAi)) | round(2) %}
             {% endif %}

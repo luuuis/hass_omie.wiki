@@ -15,8 +15,8 @@ template:
         {% set CGS = 4 -%}
         {% set k = 10 -%}
         {% set FP = 0.15 -%}
-        {% set TAR_vazio = -34.9 if now().date().isoformat() < '2024-01-01' else 9.2 -%}
-        {% set TAR_fora_vazio = -0.5 if now().date().isoformat() < '2024-01-01' else 50.2 -%}
+        {% set TAR_vazio = 9.2 -%}
+        {% set TAR_fora_vazio = 50.2 -%}
         {% set TAR = TAR_vazio if now().hour < 8 or now().hour > 21 else TAR_fora_vazio -%}
         
         {{ ((PM + CGS + k)*(1 + FP) + MAJ + TAR) | round(2) }}
@@ -28,14 +28,14 @@ template:
         CGS: "{{ 4 | float }}"
         k: "{{ 10 | float }}"
         FP: "{{ 0.15 | float  }}"
-        TAR_vazio: "{{ -34.9 if now().date().isoformat() < '2024-01-01' else 9.2 | float }}"
-        TAR_fora_vazio: "{{ -0.5 if now().date().isoformat() < '2024-01-01' else 50.2 | float }}"
+        TAR_vazio: "{{ 9.2 }}"
+        TAR_fora_vazio: "{{ 50.2 }}"
         today_hours: >
             {% set CGS = 4 -%}
             {% set k = 10 -%}
             {% set FP = 0.15 -%}
-            {% set TAR_vazio = -34.9 if now().date().isoformat() < '2024-01-01' else 9.2 -%}
-            {% set TAR_fora_vazio = -0.5 if now().date().isoformat() < '2024-01-01' else 50.2 -%}
+            {% set TAR_vazio = 9.2 -%}
+            {% set TAR_fora_vazio = 50.2 -%}
             
             {% set ns = namespace(hourly_data=[]) %}
             {% for h, PM in state_attr('sensor.omie_spot_price_pt', 'today_hours').items() -%}
@@ -54,8 +54,8 @@ template:
             {% set CGS = 4 -%}
             {% set k = 10 -%}
             {% set FP = 0.15 -%}
-            {% set TAR_vazio = -34.9 if now().date().isoformat() < '2023-12-31' else 9.2 -%}
-            {% set TAR_fora_vazio = -0.5 if now().date().isoformat() < '2023-12-31' else 50.2 -%}
+            {% set TAR_vazio = 9.2 -%}
+            {% set TAR_fora_vazio = 50.2 -%}
 
             {% set ns = namespace(hourly_data=[]) %}
             {% for h, PM in state_attr('sensor.omie_spot_price_pt', 'tomorrow_hours').items() -%}
