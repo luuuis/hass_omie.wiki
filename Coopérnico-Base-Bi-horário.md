@@ -7,11 +7,11 @@ template:
   sensor:
     - unique_id: coopernico_spot_price_bihorario
       unit_of_measurement: '€/MWh'
-      availability: "{{ has_value('sensor.omie_spot_price_pt') and has_value('sensor.omie_adjustment_price_pt') }}"
+      availability: "{{ has_value('sensor.omie_spot_price_pt') }}"
       state_class: measurement
       state: >
         {% set PM = states('sensor.omie_spot_price_pt')|float -%}
-        {% set MAJ = states('sensor.omie_adjustment_price_pt')|float -%}
+        {% set MAJ = states('sensor.omie_adjustment_price_pt')|float(0) -%}
         {% set CGS = 4 -%}
         {% set k = 10 -%}
         {% set FP = 0.15 -%}
@@ -24,7 +24,7 @@ template:
         friendly_name: "Coopérnico Base (tarifário bi-horário)"
         formula: "(PM+CGS+K)*(1+FP)+MIBEL+TAR"
         PM: "{{ states('sensor.omie_spot_price_pt')|float }}"
-        MIBEL: "{{ states('sensor.omie_adjustment_price_pt')|float }}"
+        MIBEL: "{{ states('sensor.omie_adjustment_price_pt')|float(None) }}"
         CGS: "{{ 4 | float }}"
         k: "{{ 10 | float }}"
         FP: "{{ 0.15 | float  }}"
@@ -39,10 +39,10 @@ template:
             
             {% set ns = namespace(hourly_data=[]) %}
             {% for h, PM in state_attr('sensor.omie_spot_price_pt', 'today_hours').items() -%}
-              {% set MAJ = state_attr('sensor.omie_adjustment_price_pt', 'today_hours')[h] -%}
+              {% set MAJ = state_attr('sensor.omie_adjustment_price_pt', 'today_hours').get(h, None) | float(0) -%}
               {% set TAR = TAR_vazio if h.hour < 8 or h.hour > 21 else TAR_fora_vazio -%}
             
-              {% if PM == None or MAJ == None %}
+              {% if PM == None %}
                 {% set price=PM %}
               {% else %}
                 {% set price=((PM + CGS + k)*(1 + FP) + MAJ + TAR) | round(2) %}
@@ -59,7 +59,7 @@ template:
 
             {% set ns = namespace(hourly_data=[]) %}
             {% for h, PM in state_attr('sensor.omie_spot_price_pt', 'tomorrow_hours').items() -%}
-              {% set MAJ = state_attr('sensor.omie_adjustment_price_pt', 'tomorrow_hours')[h] | float(0) -%}
+              {% set MAJ = state_attr('sensor.omie_adjustment_price_pt', 'tomorrow_hours').get(h, None) | float(0) -%}
               {% set TAR = TAR_vazio if h.hour < 8 or h.hour > 21 else TAR_fora_vazio -%}
 
               {% if PM == None or MAJ == None %}
