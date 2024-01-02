@@ -23,9 +23,6 @@ series:
   - entity: sensor.omie_spot_price_pt
     attribute: today_average
     name: Daily price
-  - entity: sensor.omie_adjustment_price_pt
-    attribute: today_average
-    name: Daily adjustment
 yaxis:
   - id: price
     align_to: 10

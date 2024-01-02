@@ -26,8 +26,6 @@ all_series_config:
 series:
   - entity: sensor.omie_spot_price_pt
     name: Hourly price
-  - entity: sensor.omie_adjustment_price_pt
-    name: Hourly adjustment
 yaxis:
   - id: price
     align_to: 10

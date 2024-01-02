@@ -11,18 +11,16 @@ template:
       state_class: measurement
       state: >
         {% set PM = states('sensor.omie_spot_price_pt')|float -%}
-        {% set MAJ = states('sensor.omie_adjustment_price_pt')|float(0) -%}
         {% set CGS = 4 -%}
         {% set k = 10 -%}
         {% set FP = 0.15 -%}
         {% set TAR = 36.5 -%}
         
-        {{ ((PM + CGS + k)*(1 + FP) + MAJ + TAR) | round(2) }}
+        {{ ((PM + CGS + k)*(1 + FP) + TAR) | round(2) }}
       attributes:
         friendly_name: "Coopérnico Base (tarifário simples)"
-        formula: "(PM+CGS+K)*(1+FP)+MIBEL+TAR"
+        formula: "(PM+CGS+K)*(1+FP)+TAR"
         PM: "{{ states('sensor.omie_spot_price_pt')|float }}"
-        MIBEL: "{{ states('sensor.omie_adjustment_price_pt')|float(None) }}"
         CGS: "{{ 4 }}"
         k: "{{ 10 }}"
         FP: "{{ 0.15 }}"
@@ -35,12 +33,10 @@ template:
           
           {% set ns = namespace(hourly_data=[]) %}
           {% for h, PM in state_attr('sensor.omie_spot_price_pt', 'today_hours').items() -%}
-            {% set MAJ = state_attr('sensor.omie_adjustment_price_pt', 'today_hours').get(h, None) | float(0) -%}
-          
             {% if PM == None %}
               {% set price=PM %}
             {% else %}
-              {% set price=((PM + CGS + k)*(1 + FP) + MAJ + TAR) | round(2) %}
+              {% set price=((PM + CGS + k)*(1 + FP) + TAR) | round(2) %}
             {% endif %}
             {% set ns.hourly_data=ns.hourly_data + [(h.isoformat(), price)] %}
           {% endfor -%}
@@ -53,12 +49,10 @@ template:
 
           {% set ns = namespace(hourly_data=[]) %}
           {% for h, PM in state_attr('sensor.omie_spot_price_pt', 'tomorrow_hours').items() -%}
-            {% set MAJ = state_attr('sensor.omie_adjustment_price_pt', 'tomorrow_hours').get(h, None) | float(0) -%}
-
-            {% if PM == None or MAJ == None %}
+            {% if PM == None %}
               {% set price=PM %}
             {% else %}
-              {% set price=((PM + CGS + k)*(1 + FP) + MAJ + TAR) | round(2) %}
+              {% set price=((PM + CGS + k)*(1 + FP) + TAR) | round(2) %}
             {% endif %}
             {% set ns.hourly_data=ns.hourly_data + [(h.isoformat(), price)] %}
           {% endfor -%}

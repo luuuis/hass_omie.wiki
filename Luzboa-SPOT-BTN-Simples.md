@@ -11,7 +11,6 @@ template:
       state_class: measurement
       state: >
         {% set PMD = state_attr(this.entity_id, 'PMD') -%}
-        {% set MIBEL = state_attr(this.entity_id, 'MIBEL') -%}
         {% set Desvios = state_attr(this.entity_id, 'Desvios') -%}
         {% set SAJ = state_attr(this.entity_id, 'SAJ') -%}
         {% set FA = state_attr(this.entity_id, 'FA') -%}
@@ -19,17 +18,16 @@ template:
         {% set CG = state_attr(this.entity_id, 'CG') -%}
         {% set TEPAi = state_attr(this.entity_id, 'TEPAi') -%}
         
-        {% if None in [PMD, MIBEL, Desvios, SAJ, FA, PT, CG, TEPAi] %}
+        {% if None in [PMD, Desvios, SAJ, FA, PT, CG, TEPAi] %}
           {{ None }}
         {% else %}
-          {% set PFC = PMD + MIBEL + Desvios + SAJ -%}
+          {% set PFC = PMD + Desvios + SAJ -%}
           {{ ((PFC*(1+PT))*FA+(CG)+(TEPAi)) | round(2) }}
         {% endif %}
       attributes:
         friendly_name: "Luzboa SPOT BTN (tarifário simples)"
         formula: (ER*PFC*(1+PT)*FA)+(ER*CG)+(ER*TEPAi)
         PMD: "{{ state_attr('sensor.omie_spot_price_pt', 'today_average') }}"
-        MIBEL: "{{ state_attr('sensor.omie_adjustment_price_pt', 'today_average') }}"
         Desvios: "{{ 0 }}"
         SAJ: "{{ 4 }}"
         FA: "{{ 1.02 }}"
@@ -38,7 +36,6 @@ template:
         TEPAi: "{{ 36.50 }}"
         today_hours: >
           {% set PMD = state_attr('sensor.omie_spot_price_pt', 'today_average') -%}
-          {% set MIBEL = state_attr('sensor.omie_adjustment_price_pt', 'today_average') -%}
           {% set Desvios = state_attr(this.entity_id, 'Desvios') -%}
           {% set SAJ = state_attr(this.entity_id, 'SAJ') -%}
           {% set FA = state_attr(this.entity_id, 'FA')-%}
@@ -48,10 +45,10 @@ template:
 
           {% set ns = namespace(hourly_data=[]) %}
           {% for h in state_attr('sensor.omie_spot_price_pt', 'today_hours') -%}
-            {% if None in [PMD, MIBEL, Desvios, SAJ, FA, PT, CG, TEPAi] %}
+            {% if None in [PMD, Desvios, SAJ, FA, PT, CG, TEPAi] %}
               {% set price = None %}
             {% else %}
-              {% set PFC = PMD + MIBEL + Desvios + SAJ -%}
+              {% set PFC = PMD + Desvios + SAJ -%}
               {% set price=((PFC*(1+PT))*FA+(CG)+(TEPAi)) | round(2) %}
             {% endif %}
             {% set ns.hourly_data=ns.hourly_data + [(h.isoformat(), price)] %}
@@ -59,7 +56,6 @@ template:
           {{ dict(ns.hourly_data) }}
         tomorrow_hours: >
           {% set PMD = state_attr('sensor.omie_spot_price_pt', 'tomorrow_average') -%}
-          {% set MIBEL = state_attr('sensor.omie_adjustment_price_pt', 'tomorrow_average') | float(0) -%}
           {% set Desvios = state_attr(this.entity_id, 'Desvios') -%}
           {% set SAJ = state_attr(this.entity_id, 'SAJ') -%}
           {% set FA = state_attr(this.entity_id, 'FA')-%}
@@ -69,10 +65,10 @@ template:
 
           {% set ns = namespace(hourly_data=[]) %}
           {% for h in state_attr('sensor.omie_spot_price_pt', 'tomorrow_hours') -%}
-            {% if None in [PMD, MIBEL, Desvios, SAJ, FA, PT, CG, TEPAi] %}
+            {% if None in [PMD, Desvios, SAJ, FA, PT, CG, TEPAi] %}
               {% set price = None %}
             {% else %}
-              {% set PFC = PMD + MIBEL + Desvios + SAJ -%}
+              {% set PFC = PMD + Desvios + SAJ -%}
               {% set price=((PFC*(1+PT))*FA+(CG)+(TEPAi)) | round(2) %}
             {% endif %}
             {% set ns.hourly_data=ns.hourly_data + [(h.isoformat(), price)] %}

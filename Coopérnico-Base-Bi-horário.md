@@ -11,7 +11,6 @@ template:
       state_class: measurement
       state: >
         {% set PM = states('sensor.omie_spot_price_pt')|float -%}
-        {% set MAJ = states('sensor.omie_adjustment_price_pt')|float(0) -%}
         {% set CGS = 4 -%}
         {% set k = 10 -%}
         {% set FP = 0.15 -%}
@@ -19,12 +18,11 @@ template:
         {% set TAR_fora_vazio = 50.2 -%}
         {% set TAR = TAR_vazio if now().hour < 8 or now().hour > 21 else TAR_fora_vazio -%}
         
-        {{ ((PM + CGS + k)*(1 + FP) + MAJ + TAR) | round(2) }}
+        {{ ((PM + CGS + k)*(1 + FP) + TAR) | round(2) }}
       attributes:
         friendly_name: "Coopérnico Base (tarifário bi-horário)"
-        formula: "(PM+CGS+K)*(1+FP)+MIBEL+TAR"
+        formula: "(PM+CGS+K)*(1+FP)+TAR"
         PM: "{{ states('sensor.omie_spot_price_pt')|float }}"
-        MIBEL: "{{ states('sensor.omie_adjustment_price_pt')|float(None) }}"
         CGS: "{{ 4 | float }}"
         k: "{{ 10 | float }}"
         FP: "{{ 0.15 | float  }}"
@@ -38,14 +36,12 @@ template:
             {% set TAR_fora_vazio = 50.2 -%}
             
             {% set ns = namespace(hourly_data=[]) %}
-            {% for h, PM in state_attr('sensor.omie_spot_price_pt', 'today_hours').items() -%}
-              {% set MAJ = state_attr('sensor.omie_adjustment_price_pt', 'today_hours').get(h, None) | float(0) -%}
-              {% set TAR = TAR_vazio if h.hour < 8 or h.hour > 21 else TAR_fora_vazio -%}
-            
+            {% for h, PM in state_attr('sensor.omie_spot_price_pt', 'today_hours').items() -%}          
               {% if PM == None %}
                 {% set price=PM %}
               {% else %}
-                {% set price=((PM + CGS + k)*(1 + FP) + MAJ + TAR) | round(2) %}
+                {% set TAR = TAR_vazio if h.hour < 8 or h.hour > 21 else TAR_fora_vazio -%}
+                {% set price=((PM + CGS + k)*(1 + FP) + TAR) | round(2) %}
               {% endif %}
               {% set ns.hourly_data=ns.hourly_data + [(h.isoformat(), price)] %}
             {% endfor -%}
@@ -59,13 +55,11 @@ template:
 
             {% set ns = namespace(hourly_data=[]) %}
             {% for h, PM in state_attr('sensor.omie_spot_price_pt', 'tomorrow_hours').items() -%}
-              {% set MAJ = state_attr('sensor.omie_adjustment_price_pt', 'tomorrow_hours').get(h, None) | float(0) -%}
-              {% set TAR = TAR_vazio if h.hour < 8 or h.hour > 21 else TAR_fora_vazio -%}
-
-              {% if PM == None or MAJ == None %}
+              {% if PM == None %}
                 {% set price=PM %}
               {% else %}
-                {% set price=((PM + CGS + k)*(1 + FP) + MAJ + TAR) | round(2) %}
+                {% set TAR = TAR_vazio if h.hour < 8 or h.hour > 21 else TAR_fora_vazio -%}
+                {% set price=((PM + CGS + k)*(1 + FP) + TAR) | round(2) %}
               {% endif %}
               {% set ns.hourly_data=ns.hourly_data + [(h.isoformat(), price)] %}
             {% endfor -%}
