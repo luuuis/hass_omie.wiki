@@ -10,70 +10,62 @@ template:
       availability: "{{ state_attr('sensor.omie_spot_price_pt', 'today_average') != None }}"
       state_class: measurement
       state: >
-        {% set PMD = state_attr(this.entity_id, 'PMD') -%}
-        {% set Desvios = state_attr(this.entity_id, 'Desvios') -%}
-        {% set SAJ = state_attr(this.entity_id, 'SAJ') -%}
+        {% set OMIE = state_attr('sensor.omie_spot_price_pt', 'today_average') -%}
+        {% set CGS = state_attr(this.entity_id, 'CGS') -%}
+        {% set Perdas = state_attr(this.entity_id, 'Perdas') -%}
         {% set FA = state_attr(this.entity_id, 'FA') -%}
-        {% set PT = state_attr(this.entity_id, 'PT') -%}
-        {% set CG = state_attr(this.entity_id, 'CG') -%}
-        {% set TEPAi = state_attr(this.entity_id, 'TEPAi') -%}
+        {% set k = state_attr(this.entity_id, 'k') -%}
+
+        {% set TAR = state_attr(this.entity_id, 'TAR') -%}
         
-        {% if None in [PMD, Desvios, SAJ, FA, PT, CG, TEPAi] %}
+        {% if None in [OMIE, CGS, Perdas, FA, k, TAR] %}
           {{ None }}
         {% else %}
-          {% set PFC = PMD + Desvios + SAJ -%}
-          {{ ((PFC*(1+PT))*FA+(CG)+(TEPAi)) | round(2) }}
+          {{ ((OMIE+CGS)*Perdas*FA+k+TAR) | round(2) }}
         {% endif %}
       attributes:
         friendly_name: "Luzboa SPOT BTN (tarifário bi-horário)"
-        formula: (ER*PFC*(1+PT)*FA)+(ER*CG)+(ER*TEPAi)
-        PMD: "{{ state_attr('sensor.omie_spot_price_pt', 'today_average') }}"
-        Desvios: "{{ 0 }}"
-        SAJ: "{{ 4 }}"
+        formula: (OMIE+CGS)*Perdas*FA+k+TAR
+        OMIE: "{{ state_attr('sensor.omie_spot_price_pt', 'today_average') }}"
+        CGS: "{{ 6.5 }}"
+        Perdas: "{{ 1.1507 }}"
         FA: "{{ 1.02 }}"
-        PT: "{{ 0.1507 }}"
-        CG: "{{ 5 }}"
+        k: "{{ 5 }}"
         TAR_vazio: "{{ 9.2 }}"
         TAR_fora_vazio: "{{ 50.2 }}"
-        TEPAi: "{{ state_attr(this.entity_id, 'TAR_vazio') if now().hour < 8 or now().hour > 21 else state_attr(this.entity_id, 'TAR_fora_vazio') }}"
+        TAR: "{{ state_attr(this.entity_id, 'TAR_vazio') if now().hour < 8 or now().hour > 21 else state_attr(this.entity_id, 'TAR_fora_vazio') }}"
         today_hours: >
-          {% set PMD = state_attr('sensor.omie_spot_price_pt', 'today_average') -%}
-          {% set Desvios = state_attr(this.entity_id, 'Desvios') -%}
-          {% set SAJ = state_attr(this.entity_id, 'SAJ') -%}
-          {% set FA = state_attr(this.entity_id, 'FA')-%}
-          {% set PT = state_attr(this.entity_id, 'PT') -%}
-          {% set CG = state_attr(this.entity_id, 'CG') -%}
-
+          {% set OMIE = state_attr('sensor.omie_spot_price_pt', 'today_average') -%}
+          {% set CGS = state_attr(this.entity_id, 'CGS') -%}
+          {% set Perdas = state_attr(this.entity_id, 'Perdas') -%}
+          {% set FA = state_attr(this.entity_id, 'FA') -%}
+          {% set k = state_attr(this.entity_id, 'k') -%}
+          
           {% set ns = namespace(hourly_data=[]) %}
           {% for h in state_attr('sensor.omie_spot_price_pt', 'today_hours') -%}
-            {% if None in [PMD, Desvios, SAJ, FA, PT, CG] %}
+            {% set TAR = state_attr(this.entity_id, 'TAR_vazio') if h.hour < 8 or h.hour > 21 else state_attr(this.entity_id, 'TAR_fora_vazio') -%}
+            {% if None in [OMIE, CGS, Perdas, FA, k, TAR] %}
               {% set price = None %}
             {% else %}
-              {% set TEPAi = state_attr(this.entity_id, 'TAR_vazio') if h.hour < 8 or h.hour > 21 else state_attr(this.entity_id, 'TAR_fora_vazio') -%}
-              {% set PFC = PMD + Desvios + SAJ -%}
-              {% set price=((PFC*(1+PT))*FA+(CG)+(TEPAi)) | round(2) %}
+              {% set price=((OMIE+CGS)*Perdas*FA+k+TAR) | round(2) %}
             {% endif %}
             {% set ns.hourly_data=ns.hourly_data + [(h.isoformat(), price)] %}
           {% endfor -%}
           {{ dict(ns.hourly_data) }}
         tomorrow_hours: >
-          {% set PMD = state_attr('sensor.omie_spot_price_pt', 'tomorrow_average') -%}
-          {% set Desvios = state_attr(this.entity_id, 'Desvios') -%}
-          {% set SAJ = state_attr(this.entity_id, 'SAJ') -%}
-          {% set FA = state_attr(this.entity_id, 'FA')-%}
-          {% set PT = state_attr(this.entity_id, 'PT') -%}
-          {% set CG = state_attr(this.entity_id, 'CG') -%}
+          {% set OMIE = state_attr('sensor.omie_spot_price_pt', 'tomorrow_average') -%}
+          {% set CGS = state_attr(this.entity_id, 'CGS') -%}
+          {% set Perdas = state_attr(this.entity_id, 'Perdas') -%}
+          {% set FA = state_attr(this.entity_id, 'FA') -%}
+          {% set k = state_attr(this.entity_id, 'k') -%}
 
           {% set ns = namespace(hourly_data=[]) %}
           {% for h in state_attr('sensor.omie_spot_price_pt', 'tomorrow_hours') -%}
-            {% if None in [PMD, Desvios, SAJ, FA, PT, CG] %}
+            {% set TAR = state_attr(this.entity_id, 'TAR_vazio') if h.hour < 8 or h.hour > 21 else state_attr(this.entity_id, 'TAR_fora_vazio') -%}
+            {% if None in [OMIE, CGS, Perdas, FA, k, TAR] %}
               {% set price=None %}
             {% else %}
-              {% set PFC = PMD + Desvios + SAJ -%}
-              {% set TAR_vazio = 9.2 -%}
-              {% set TAR_fora_vazio = 50.2 -%}
-              {% set TEPAi = TAR_vazio if h.hour < 8 or h.hour > 21 else TAR_fora_vazio -%}
-              {% set price=((PFC*(1+PT))*FA+(CG)+(TEPAi)) | round(2) %}
+              {% set price=((OMIE+CGS)*Perdas*FA+k+TAR) | round(2) %}
             {% endif %}
             {% set ns.hourly_data=ns.hourly_data + [(h.isoformat(), price)] %}
           {% endfor -%}
