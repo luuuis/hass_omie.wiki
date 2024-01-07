@@ -1,3 +1,5 @@
+![Screenshot - Repsol Sem Leve Mais (indexado, tarifário simples)](https://github.com/luuuis/hass_omie/assets/161006/0a1b57cc-995f-4b95-8821-2da67f59f635)
+
 ```yaml
 template:
   sensor:

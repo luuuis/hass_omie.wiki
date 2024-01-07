@@ -1,5 +1,7 @@
 ### Energia Simples Excedente (Indexado)
 
+![Screenshot - Energia Simples Excedente (Indexado)](https://github.com/luuuis/hass_omie/assets/161006/fb1a8662-09a0-4f9d-8e0e-8285a1c5ab19)
+
 ```yaml
 template:
   sensor:
