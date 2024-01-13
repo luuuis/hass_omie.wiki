@@ -1,7 +1,7 @@
 ```yaml
 template:
   sensor:
-      unique_id: ibelectra_familia_bihorario
+    - unique_id: ibelectra_familia_bihorario
       unit_of_measurement: '€/MWh'
       availability: "{{ state_attr('sensor.omie_spot_price_pt', 'today_average') != None }}"
       state_class: measurement
