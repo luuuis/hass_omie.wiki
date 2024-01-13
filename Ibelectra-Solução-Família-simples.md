@@ -22,7 +22,7 @@ template:
         formula: (OMIE+CGS)*(1+Perdas)+k+TAR
         OMIE: "{{ state_attr('sensor.omie_spot_price_pt', 'today_average') }}"
         CGS: "{{ 7 }}"
-        Perdas: "{{ 1.1604 }}"
+        Perdas: "{{ 0.1604 }}"
         k: "{{ 3.5 }}"
         TAR: "{{ 36.50 }}"
         today_hours: >
