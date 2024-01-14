@@ -36,7 +36,7 @@ template:
           {% set ns = namespace(hourly_data=[]) %}
           {% for h in state_attr('sensor.omie_spot_price_pt', 'today_hours') -%}
             {% set TAR = state_attr(this.entity_id, 'TAR_vazio') if h.hour < 8 or h.hour > 21 else state_attr(this.entity_id, 'TAR_fora_vazio') -%}
-            {% if None in [CGS, Perdas, k, TAR] %}
+            {% if None in [OMIE, CGS, Perdas, k, TAR] %}
               {% set price = None %}
             {% else %}
               {% set price=((OMIE+CGS)*(1+Perdas)+k+TAR) | round(2) %}
@@ -52,7 +52,7 @@ template:
           {% set ns = namespace(hourly_data=[]) %}
           {% for h in state_attr('sensor.omie_spot_price_pt', 'tomorrow_hours') -%}
             {% set TAR = state_attr(this.entity_id, 'TAR_vazio') if h.hour < 8 or h.hour > 21 else state_attr(this.entity_id, 'TAR_fora_vazio') -%}
-            {% if None in [CGS, Perdas, k, TAR] %}
+            {% if None in [OMIE, CGS, Perdas, k, TAR] %}
               {% set price=None %}
             {% else %}
               {% set price=((OMIE+CGS)*(1+Perdas)+k+TAR) | round(2) %}
