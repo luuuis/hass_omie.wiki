@@ -1,6 +1,7 @@
 ### Coopérnico Base - Tarifário Simples
 
-![Screenshot: Coopérnico Base Simples](https://github.com/luuuis/hass_omie/assets/161006/65d93e89-3bb0-4d5e-b874-4b0b9d570432)
+![Screenshot: Coopérnico Base Simples](https://github.com/luuuis/hass_omie/assets/161006/c0f8bb70-bc05-406c-8f28-5c7f85164e14)
+
 
 ```yaml
 template:
