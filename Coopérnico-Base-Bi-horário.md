@@ -12,26 +12,29 @@ template:
       state: >
         {% set PM = states('sensor.omie_spot_price_pt')|float -%}
         {% set CGS = 4 -%}
+        {% set TSE = 2.893 -%}
         {% set k = 10 -%}
-        {% set FP = 0.15 -%}
+        {% set FP = 0.16 -%}
         {% set TAR_vazio = 9.2 -%}
         {% set TAR_fora_vazio = 50.2 -%}
         {% set TAR = TAR_vazio if now().hour < 8 or now().hour > 21 else TAR_fora_vazio -%}
         
-        {{ ((PM + CGS + k)*(1 + FP) + TAR) | round(2) }}
+        {{ ((PM + CGS + TSE + k)*(1 + FP) + TAR) | round(2) }}
       attributes:
         friendly_name: "Coopérnico Base (tarifário bi-horário)"
-        formula: "(PM+CGS+K)*(1+FP)+TAR"
+        formula: "(PM+CGS+TSE+k)x(1+FP)+TAR"
         PM: "{{ states('sensor.omie_spot_price_pt')|float }}"
-        CGS: "{{ 4 | float }}"
-        k: "{{ 10 | float }}"
-        FP: "{{ 0.15 | float  }}"
+        CGS: "{{ 4 }}"
+        TSE: "{{ 2.893 }}"
+        k: "{{ 10 }}"
+        FP: "{{ 0.16 }}"
         TAR_vazio: "{{ 9.2 }}"
         TAR_fora_vazio: "{{ 50.2 }}"
         today_hours: >
             {% set CGS = 4 -%}
+            {% set TSE = 2.893 -%}
             {% set k = 10 -%}
-            {% set FP = 0.15 -%}
+            {% set FP = 0.16 -%}
             {% set TAR_vazio = 9.2 -%}
             {% set TAR_fora_vazio = 50.2 -%}
             
@@ -41,15 +44,16 @@ template:
                 {% set price=PM %}
               {% else %}
                 {% set TAR = TAR_vazio if h.hour < 8 or h.hour > 21 else TAR_fora_vazio -%}
-                {% set price=((PM + CGS + k)*(1 + FP) + TAR) | round(2) %}
+                {% set price=((PM + CGS + TSE + k)*(1 + FP) + TAR) | round(2) %}
               {% endif %}
               {% set ns.hourly_data=ns.hourly_data + [(h.isoformat(), price)] %}
             {% endfor -%}
             {{ dict(ns.hourly_data) }}
         tomorrow_hours: >
             {% set CGS = 4 -%}
+            {% set TSE = 2.893 -%}
             {% set k = 10 -%}
-            {% set FP = 0.15 -%}
+            {% set FP = 0.16 -%}
             {% set TAR_vazio = 9.2 -%}
             {% set TAR_fora_vazio = 50.2 -%}
 
@@ -59,7 +63,7 @@ template:
                 {% set price=PM %}
               {% else %}
                 {% set TAR = TAR_vazio if h.hour < 8 or h.hour > 21 else TAR_fora_vazio -%}
-                {% set price=((PM + CGS + k)*(1 + FP) + TAR) | round(2) %}
+                {% set price=((PM + CGS + TSE + k)*(1 + FP) + TAR) | round(2) %}
               {% endif %}
               {% set ns.hourly_data=ns.hourly_data + [(h.isoformat(), price)] %}
             {% endfor -%}

@@ -12,21 +12,24 @@ template:
       state: >
         {% set PM = states('sensor.omie_spot_price_pt')|float -%}
         {% set CGS = 4 -%}
+        {% set TSE = 2.893 -%}
         {% set k = 10 -%}
-        {% set FP = 0.15 -%}
+        {% set FP = 0.16 -%}
         {% set TAR = 36.5 -%}
         
-        {{ ((PM + CGS + k)*(1 + FP) + TAR) | round(2) }}
+        {{ ((PM + CGS + TSE + k)*(1 + FP) + TAR) | round(2) }}
       attributes:
         friendly_name: "Coopérnico Base (tarifário simples)"
         formula: "(PM+CGS+K)*(1+FP)+TAR"
         PM: "{{ states('sensor.omie_spot_price_pt')|float }}"
         CGS: "{{ 4 }}"
+        TSE: "{{ 2.893 }}"
         k: "{{ 10 }}"
-        FP: "{{ 0.15 }}"
+        FP: "{{ 0.16 }}"
         TAR: "{{ 36.5 }}"
         today_hours: >
           {% set CGS = 4 -%}
+          {% set TSE = 2.893 -%}
           {% set k = 10 -%}
           {% set FP = 0.15 -%}
           {% set TAR = 36.5 -%}
@@ -36,13 +39,14 @@ template:
             {% if PM == None %}
               {% set price=PM %}
             {% else %}
-              {% set price=((PM + CGS + k)*(1 + FP) + TAR) | round(2) %}
+              {% set price=((PM + CGS + TSE + k)*(1 + FP) + TAR) | round(2) %}
             {% endif %}
             {% set ns.hourly_data=ns.hourly_data + [(h.isoformat(), price)] %}
           {% endfor -%}
           {{ dict(ns.hourly_data) }}
         tomorrow_hours: >
           {% set CGS = 4 -%}
+          {% set TSE = 2.893 -%}
           {% set k = 10 -%}
           {% set FP = 0.15 -%}
           {% set TAR = 36.5 -%}
@@ -52,7 +56,7 @@ template:
             {% if PM == None %}
               {% set price=PM %}
             {% else %}
-              {% set price=((PM + CGS + k)*(1 + FP) + TAR) | round(2) %}
+              {% set price=((PM + CGS + TSE + k)*(1 + FP) + TAR) | round(2) %}
             {% endif %}
             {% set ns.hourly_data=ns.hourly_data + [(h.isoformat(), price)] %}
           {% endfor -%}
