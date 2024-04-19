@@ -1,6 +1,6 @@
 ### Coopérnico Base - Tarifário Bi-horário (ciclo diário)
 
-![Screenshot: Coopérnico Base Bi-horário](https://github.com/luuuis/hass_omie/assets/161006/ffedb3b7-a27d-4b8b-b936-ed99904ba88c)
+![Screenshot: Coopérnico Base Bi-horário](https://github.com/luuuis/hass_omie/assets/161006/b64595ab-d819-4ea5-b3c7-8a995fa2cdbb)
 
 ```yaml
 template:
