@@ -20,7 +20,7 @@ template:
         {{ ((PM + CGS + TSE + k)*(1 + FP) + TAR) | round(2) }}
       attributes:
         friendly_name: "Coopérnico Base (tarifário simples)"
-        formula: "(PM+CGS+K)*(1+FP)+TAR"
+        formula: "(PM+CGS+TSE+K)*(1+FP)+TAR"
         PM: "{{ states('sensor.omie_spot_price_pt')|float }}"
         CGS: "{{ 4 }}"
         TSE: "{{ 2.893 }}"
