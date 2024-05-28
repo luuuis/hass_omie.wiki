@@ -15,7 +15,7 @@ template:
         {% set TSE = 2.893 -%}
         {% set k = 10 -%}
         {% set FP = 0.16 -%}
-        {% set TAR = 36.5 -%}
+        {% set TAR = 36.5 if now().date().isoformat() < '2024-06-01' else 62.5 -%}
         
         {{ ((PM + CGS + TSE + k)*(1 + FP) + TAR) | round(2) }}
       attributes:
@@ -26,13 +26,13 @@ template:
         TSE: "{{ 2.893 }}"
         k: "{{ 10 }}"
         FP: "{{ 0.16 }}"
-        TAR: "{{ 36.5 }}"
+        TAR: "{{ 36.5 if now().date().isoformat() < '2024-06-01' else 62.5 }}"
         today_hours: >
           {% set CGS = 4 -%}
           {% set TSE = 2.893 -%}
           {% set k = 10 -%}
           {% set FP = 0.15 -%}
-          {% set TAR = 36.5 -%}
+          {% set TAR = 36.5 if now().date().isoformat() < '2024-06-01' else 62.5 -%}
           
           {% set ns = namespace(hourly_data=[]) %}
           {% for h, PM in state_attr('sensor.omie_spot_price_pt', 'today_hours').items() -%}
@@ -49,7 +49,7 @@ template:
           {% set TSE = 2.893 -%}
           {% set k = 10 -%}
           {% set FP = 0.15 -%}
-          {% set TAR = 36.5 -%}
+          {% set TAR = 36.5 if now().date().isoformat() < '2024-06-01' else 62.5 -%}
 
           {% set ns = namespace(hourly_data=[]) %}
           {% for h, PM in state_attr('sensor.omie_spot_price_pt', 'tomorrow_hours').items() -%}

@@ -31,7 +31,7 @@ template:
         Perdas: "{{ 1.1507 }}"
         FA: "{{ 1.02 }}"
         k: "{{ 5 }}"
-        TAR: "{{ 36.50 }}"
+        TAR: "{{ 36.5 if now().date().isoformat() < '2024-06-01' else 62.5 }}"
         today_hours: >
           {% set OMIE = state_attr('sensor.omie_spot_price_pt', 'today_average') -%}
           {% set CGS = state_attr(this.entity_id, 'CGS') -%}

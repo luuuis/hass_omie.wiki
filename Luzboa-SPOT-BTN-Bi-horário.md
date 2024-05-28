@@ -31,8 +31,8 @@ template:
         Perdas: "{{ 1.1507 }}"
         FA: "{{ 1.02 }}"
         k: "{{ 5 }}"
-        TAR_vazio: "{{ 9.2 }}"
-        TAR_fora_vazio: "{{ 50.2 }}"
+        TAR_vazio: "{{ 9.2 if now().date().isoformat() < '2024-06-01' else 15.7 }}"
+        TAR_fora_vazio: "{{ 50.2 if now().date().isoformat() < '2024-06-01' else 86 }}"
         TAR: "{{ state_attr(this.entity_id, 'TAR_vazio') if now().hour < 8 or now().hour > 21 else state_attr(this.entity_id, 'TAR_fora_vazio') }}"
         today_hours: >
           {% set OMIE = state_attr('sensor.omie_spot_price_pt', 'today_average') -%}

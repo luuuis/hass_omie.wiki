@@ -12,7 +12,7 @@ template:
         {% set MFRR = 3.206 -%}
         {% set Q = 21 -%}
         {% set FP = 1.1674 -%}
-        {% set TAE = 36.5 -%}
+        {% set TAE = 36.5 if now().date().isoformat() < '2024-06-01' else 62.5 -%}
   
         {{ (PM * FP + Q + TAE + MFRR) | round(2) }}
       attributes:
@@ -22,12 +22,12 @@ template:
         MFRR: "{{ 3.206 }}"
         Q: "{{ 21 }}"
         FP: "{{ 1.1674 }}"
-        TAE: "{{ 36.5 }}"
+        TAE: "{{ 36.5 if now().date().isoformat() < '2024-06-01' else 62.5 }}"
         today_hours: >
           {% set MFRR = 4 -%}
           {% set Q = 21 -%}
           {% set FP = 1.1674 -%}
-          {% set TAE = 36.5 -%}
+          {% set TAE = 36.5 if now().date().isoformat() < '2024-06-01' else 62.5 -%}
   
           {% set ns = namespace(hourly_data=[]) %}
           {% for h, PM in state_attr('sensor.omie_spot_price_pt', 'today_hours').items() -%}
@@ -43,7 +43,7 @@ template:
           {% set MFRR = 3.206 -%}
           {% set Q = 21 -%}
           {% set FP = 1.1674 -%}
-          {% set TAE = 36.5 -%}
+          {% set TAE = 36.5 if now().date().isoformat() < '2024-06-01' else 62.5 -%}
   
           {% set ns = namespace(hourly_data=[]) %}
           {% for h, PM in state_attr('sensor.omie_spot_price_pt', 'tomorrow_hours').items() -%}

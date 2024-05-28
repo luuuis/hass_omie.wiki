@@ -15,8 +15,8 @@ template:
         {% set TSE = 2.893 -%}
         {% set k = 10 -%}
         {% set FP = 0.16 -%}
-        {% set TAR_vazio = 9.2 -%}
-        {% set TAR_fora_vazio = 50.2 -%}
+        {% set TAR_vazio = 9.2 if now().date().isoformat() < '2024-06-01' else 15.7 -%}
+        {% set TAR_fora_vazio = 50.2 if now().date().isoformat() < '2024-06-01' else 86 -%}
         {% set TAR = TAR_vazio if now().hour < 8 or now().hour > 21 else TAR_fora_vazio -%}
         
         {{ ((PM + CGS + TSE + k)*(1 + FP) + TAR) | round(2) }}
@@ -28,15 +28,15 @@ template:
         TSE: "{{ 2.893 }}"
         k: "{{ 10 }}"
         FP: "{{ 0.16 }}"
-        TAR_vazio: "{{ 9.2 }}"
-        TAR_fora_vazio: "{{ 50.2 }}"
+        TAR_vazio: "{{ 9.2 if now().date().isoformat() < '2024-06-01' else 15.7 }}"
+        TAR_fora_vazio: "{{ 50.2 if now().date().isoformat() < '2024-06-01' else 86 }}"
         today_hours: >
             {% set CGS = 4 -%}
             {% set TSE = 2.893 -%}
             {% set k = 10 -%}
             {% set FP = 0.16 -%}
-            {% set TAR_vazio = 9.2 -%}
-            {% set TAR_fora_vazio = 50.2 -%}
+            {% set TAR_vazio = 9.2 if now().date().isoformat() < '2024-06-01' else 15.7 -%}
+            {% set TAR_fora_vazio = 50.2 if now().date().isoformat() < '2024-06-01' else 86 -%}
             
             {% set ns = namespace(hourly_data=[]) %}
             {% for h, PM in state_attr('sensor.omie_spot_price_pt', 'today_hours').items() -%}          
@@ -54,8 +54,8 @@ template:
             {% set TSE = 2.893 -%}
             {% set k = 10 -%}
             {% set FP = 0.16 -%}
-            {% set TAR_vazio = 9.2 -%}
-            {% set TAR_fora_vazio = 50.2 -%}
+            {% set TAR_vazio = 9.2 if now().date().isoformat() < '2024-06-01' else 15.7 -%}
+            {% set TAR_fora_vazio = 50.2 if now().date().isoformat() < '2024-06-01' else 86 -%}
 
             {% set ns = namespace(hourly_data=[]) %}
             {% for h, PM in state_attr('sensor.omie_spot_price_pt', 'tomorrow_hours').items() -%}

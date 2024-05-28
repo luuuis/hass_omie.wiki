@@ -24,7 +24,7 @@ template:
         CGS: "{{ 7 }}"
         Perdas: "{{ 0.1604 }}"
         k: "{{ 3.5 }}"
-        TAR: "{{ 36.50 }}"
+        TAR: "{{ 36.5 if now().date().isoformat() < '2024-06-01' else 62.50 }}"
         today_hours: >
           {% set OMIE = state_attr('sensor.omie_spot_price_pt', 'today_average') -%}
           {% set CGS = state_attr(this.entity_id, 'CGS') -%}
