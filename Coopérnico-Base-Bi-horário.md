@@ -35,15 +35,16 @@ template:
             {% set TSE = 2.893 -%}
             {% set k = 10 -%}
             {% set FP = 0.16 -%}
-            {% set TAR_vazio = 9.2 if now().date().isoformat() < '2024-06-01' else 15.7 -%}
-            {% set TAR_fora_vazio = 50.2 if now().date().isoformat() < '2024-06-01' else 86 -%}
             
             {% set ns = namespace(hourly_data=[]) %}
             {% for h, PM in state_attr('sensor.omie_spot_price_pt', 'today_hours').items() -%}          
+              {% set TAR_vazio = 9.2 if h.date().isoformat() < '2024-06-01' else 15.7 %}
+              {% set TAR_fora_vazio = 50.2 if h.date().isoformat() < '2024-06-01' else 86 %}
+              {% set TAR = TAR_vazio if h.hour < 8 or h.hour > 21 else TAR_fora_vazio -%}
+
               {% if PM == None %}
                 {% set price=PM %}
               {% else %}
-                {% set TAR = TAR_vazio if h.hour < 8 or h.hour > 21 else TAR_fora_vazio -%}
                 {% set price=((PM + CGS + TSE + k)*(1 + FP) + TAR) | round(2) %}
               {% endif %}
               {% set ns.hourly_data=ns.hourly_data + [(h.isoformat(), price)] %}
@@ -54,15 +55,16 @@ template:
             {% set TSE = 2.893 -%}
             {% set k = 10 -%}
             {% set FP = 0.16 -%}
-            {% set TAR_vazio = 9.2 if now().date().isoformat() < '2024-06-01' else 15.7 -%}
-            {% set TAR_fora_vazio = 50.2 if now().date().isoformat() < '2024-06-01' else 86 -%}
-
+            
             {% set ns = namespace(hourly_data=[]) %}
             {% for h, PM in state_attr('sensor.omie_spot_price_pt', 'tomorrow_hours').items() -%}
+              {% set TAR_vazio = 9.2 if h.date().isoformat() < '2024-06-01' else 15.7 %}
+              {% set TAR_fora_vazio = 50.2 if h.date().isoformat() < '2024-06-01' else 86 %}
+              {% set TAR = TAR_vazio if h.hour < 8 or h.hour > 21 else TAR_fora_vazio -%}
+
               {% if PM == None %}
                 {% set price=PM %}
               {% else %}
-                {% set TAR = TAR_vazio if h.hour < 8 or h.hour > 21 else TAR_fora_vazio -%}
                 {% set price=((PM + CGS + TSE + k)*(1 + FP) + TAR) | round(2) %}
               {% endif %}
               {% set ns.hourly_data=ns.hourly_data + [(h.isoformat(), price)] %}

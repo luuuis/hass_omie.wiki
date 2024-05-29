@@ -32,11 +32,12 @@ template:
           {% set CGS = state_attr(this.entity_id, 'CGS') -%}
           {% set Perdas = state_attr(this.entity_id, 'Perdas') -%}
           {% set k = state_attr(this.entity_id, 'k') -%}
-          {% set TAR = state_attr(this.entity_id, 'TAR') -%}
-          {% set FTS = state_attr(this.entity_id, 'FTS') -%}
           
           {% set ns = namespace(hourly_data=[]) %}
           {% for h in state_attr('sensor.omie_spot_price_pt', 'today_hours') -%}
+            {% set TAR = 36.5 if h.date().isoformat() < '2024-06-01' else 62.50 -%}
+            {% set FTS = 0 if h.date().isoformat() < '2024-06-20' else 2.893 -%}
+
             {% if None in [OMIE, CGS, Perdas, k, TAR, FTS] %}
               {% set price = None %}
             {% else %}
@@ -50,11 +51,12 @@ template:
           {% set CGS = state_attr(this.entity_id, 'CGS') -%}
           {% set Perdas = state_attr(this.entity_id, 'Perdas') -%}
           {% set k = state_attr(this.entity_id, 'k') -%}
-          {% set TAR = state_attr(this.entity_id, 'TAR') -%}
 
           {% set ns = namespace(hourly_data=[]) %}
           {% for h in state_attr('sensor.omie_spot_price_pt', 'tomorrow_hours') -%}
+            {% set TAR = 36.5 if h.date().isoformat() < '2024-06-01' else 62.50 -%}
             {% set FTS = 0 if h.date().isoformat() < '2024-06-20' else 2.893 -%}
+          
             {% if None in [OMIE, CGS, Perdas, k, TAR, FTS] %}
               {% set price=None %}
             {% else %}

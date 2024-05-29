@@ -38,7 +38,11 @@ template:
           
           {% set ns = namespace(hourly_data=[]) %}
           {% for h in state_attr('sensor.omie_spot_price_pt', 'today_hours') -%}
-            {% set TAR = state_attr(this.entity_id, 'TAR_vazio') if h.hour < 8 or h.hour > 21 else state_attr(this.entity_id, 'TAR_fora_vazio') -%}
+            {% set TAR_vazio = 9.2 if h.date().isoformat() < '2024-06-01' else 15.7 %}
+            {% set TAR_fora_vazio = 50.2 if h.date().isoformat() < '2024-06-01' else 86 %}
+            {% set TAR = TAR_vazio if h.hour < 8 or h.hour > 21 else TAR_fora_vazio -%}
+            {% set FTS = 0 if h.date().isoformat() < '2024-06-20' else 2.893 -%}
+            
             {% if None in [OMIE, CGS, Perdas, k, TAR, FTS] %}
               {% set price = None %}
             {% else %}
@@ -52,10 +56,14 @@ template:
           {% set CGS = state_attr(this.entity_id, 'CGS') -%}
           {% set Perdas = state_attr(this.entity_id, 'Perdas') -%}
           {% set k = state_attr(this.entity_id, 'k') -%}
+          
           {% set ns = namespace(hourly_data=[]) %}
           {% for h in state_attr('sensor.omie_spot_price_pt', 'tomorrow_hours') -%}
-            {% set TAR = state_attr(this.entity_id, 'TAR_vazio') if h.hour < 8 or h.hour > 21 else state_attr(this.entity_id, 'TAR_fora_vazio') -%}
+            {% set TAR_vazio = 9.2 if h.date().isoformat() < '2024-06-01' else 15.7 %}
+            {% set TAR_fora_vazio = 50.2 if h.date().isoformat() < '2024-06-01' else 86 %}
+            {% set TAR = TAR_vazio if h.hour < 8 or h.hour > 21 else TAR_fora_vazio -%}
             {% set FTS = 0 if h.date().isoformat() < '2024-06-20' else 2.893 -%}
+          
             {% if None in [OMIE, CGS, Perdas, k, TAR, FTS] %}
               {% set price=None %}
             {% else %}
