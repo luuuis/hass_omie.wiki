@@ -152,7 +152,7 @@ cards:
         show:
           extremas: true
           legend_value: false
-      - entity: sensor.solcast_forecast_today
+      - entity: sensor.solcast_pv_forecast_forecast_today
         name: Forecast
         yaxis_id: power
         type: line
@@ -226,7 +226,7 @@ cards:
         show:
           extremas: true
           legend_value: false
-      - entity: sensor.solcast_forecast_tomorrow
+      - entity: sensor.solcast_pv_forecast_forecast_tomorrow
         name: Forecast
         yaxis_id: power
         type: line
@@ -243,7 +243,7 @@ cards:
             const has_solar = ([,kW]) => kW !== 0
             const is_future = ([datetime,]) => datetime.getTime() > Date.now()
 
-            return entity.attributes.forecast
+            return entity.attributes.detailedHourly
                         .map(to_pair)
                         .filter(has_solar)
           })()
