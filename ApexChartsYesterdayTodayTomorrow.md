@@ -166,11 +166,9 @@ cards:
             ])
 
             const has_solar = ([,kWh]) => kWh !== 0
-            const normalize_kW = ({ minutes }) => ([datetime, kWh]) => [datetime, kWh * 60/minutes]
 
             return entity.attributes.detailedForecast
                         .map(to_pair)
-                        .map(normalize_kW({ minutes: 30 }))
                         .filter(has_solar)
           })()
         show:
