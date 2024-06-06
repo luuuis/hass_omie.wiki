@@ -12,15 +12,15 @@ right for tomorrow's energy graph.
 2. [bramkragten/swipe-card](https://github.com/bramkragten/swipe-card) (optional) to allow swiping between the graphs. If
 this is not installed then each `type: custom:apexcharts-card` should be added separately in the dashboard.
 
-3. [oziee/ha-solcast-solar](https://github.com/oziee/ha-solcast-solar) for the solar forecast.
+3. [BJReplay/ha-solcast-solar](https://github.com/BJReplay/ha-solcast-solar) for the solar forecast.
 
 4. Additional sensors not provided by OMIE Home Assistant:
    - `sensor.MY_SOLAR_AC_POWER`: solar panels production (`W`).
    - `sensor.MY_HOME_CONSUMPTION`: your home's electricity consumption (`W`).
    - `sensor.MY_ELECTRICITY_PURCHASE_PRICE`: electricity purchase price (`€/MWh`). Examples in [Tarifários Portugal]( https://github.com/luuuis/hass_omie/wiki/Tarifários-Portugal).
    - `sensor.MY_ELECTRICITY_SALE_PRICE`: electricity purchase price (`€/MWh`). Examples in [Tarifários Portugal](https://github.com/luuuis/hass_omie/wiki/Tarifários-Portugal).
-   - `sensor.sensor.solcast_forecast_today`: provided by [oziee/ha-solcast-solar](https://github.com/oziee/ha-solcast-solar)
-   - `sensor.sensor.solcast_forecast_tomorrow`: provided by [oziee/ha-solcast-solar](https://github.com/oziee/ha-solcast-solar)
+   - `sensor.sensor.solcast_forecast_today`: provided by [BJReplay/ha-solcast-solar](https://github.com/BJReplay/ha-solcast-solar)
+   - `sensor.sensor.solcast_forecast_tomorrow`: provided by [BJReplay/ha-solcast-solar](https://github.com/BJReplay/ha-solcast-solar)
    
    All are optional but you will have to remove any missing sensors from the YAML. 
 
