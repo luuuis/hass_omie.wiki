@@ -25,8 +25,8 @@ template:
         CGS: "{{ 7 }}"
         Perdas: "{{ 0.1604 }}"
         k: "{{ 3.5 }}"
-        TAR_vazio: "{{ 9.2 if now().date().isoformat() < '2024-06-01' else 15.7 }}"
-        TAR_fora_vazio: "{{ 50.2 if now().date().isoformat() < '2024-06-01' else 86 }}"
+        TAR_vazio: "{{ 14.9 if now().date().isoformat() < '2025-06-01' else 14.9 }}"
+        TAR_fora_vazio: "{{ 83.0 if now().date().isoformat() < '2025-06-01' else 83.0 }}"
         TAR: "{{ state_attr(this.entity_id, 'TAR_vazio') if now().hour < 8 or now().hour > 21 else state_attr(this.entity_id, 'TAR_fora_vazio') }}"
         FTS: "{{ 0 if now().date().isoformat() < '2024-06-20' else 2.893 }}"
         today_hours: >
@@ -38,8 +38,8 @@ template:
           
           {% set ns = namespace(hourly_data=[]) %}
           {% for h in state_attr('sensor.omie_spot_price_pt', 'today_hours') -%}
-            {% set TAR_vazio = 9.2 if h.date().isoformat() < '2024-06-01' else 15.7 %}
-            {% set TAR_fora_vazio = 50.2 if h.date().isoformat() < '2024-06-01' else 86 %}
+            {% set TAR_vazio = 14.9 if h.date().isoformat() < '2025-06-01' else 14.9 %}
+            {% set TAR_fora_vazio = 83.0 if h.date().isoformat() < '2025-06-01' else 83.0 %}
             {% set TAR = TAR_vazio if h.hour < 8 or h.hour > 21 else TAR_fora_vazio -%}
             {% set FTS = 0 if h.date().isoformat() < '2024-06-20' else 2.893 -%}
             
@@ -59,8 +59,8 @@ template:
           
           {% set ns = namespace(hourly_data=[]) %}
           {% for h in state_attr('sensor.omie_spot_price_pt', 'tomorrow_hours') -%}
-            {% set TAR_vazio = 9.2 if h.date().isoformat() < '2024-06-01' else 15.7 %}
-            {% set TAR_fora_vazio = 50.2 if h.date().isoformat() < '2024-06-01' else 86 %}
+            {% set TAR_vazio = 14.9 if h.date().isoformat() < '2025-06-01' else 14.9 %}
+            {% set TAR_fora_vazio = 83.0 if h.date().isoformat() < '2025-06-01' else 83.0 %}
             {% set TAR = TAR_vazio if h.hour < 8 or h.hour > 21 else TAR_fora_vazio -%}
             {% set FTS = 0 if h.date().isoformat() < '2024-06-20' else 2.893 -%}
           

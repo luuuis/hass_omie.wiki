@@ -31,7 +31,7 @@ template:
         Perdas: "{{ 1.1507 }}"
         FA: "{{ 1.02 }}"
         k: "{{ 5 }}"
-        TAR: "{{ 36.5 if now().date().isoformat() < '2024-06-01' else 62.5 }}"
+        TAR: "{{ 60.0 if now().date().isoformat() < '2025-06-01' else 60.0 }}"
         today_hours: >
           {% set OMIE = state_attr('sensor.omie_spot_price_pt', 'today_average') -%}
           {% set CGS = state_attr(this.entity_id, 'CGS') -%}
@@ -41,7 +41,7 @@ template:
           
           {% set ns = namespace(hourly_data=[]) %}
           {% for h in state_attr('sensor.omie_spot_price_pt', 'today_hours') -%}
-            {% set TAR = 36.5 if h.date().isoformat() < '2024-06-01' else 62.50 -%}
+            {% set TAR = 60.0 if h.date().isoformat() < '2025-06-01' else 60.00 -%}
 
             {% if None in [OMIE, CGS, Perdas, FA, k, TAR] %}
               {% set price=None %}
@@ -60,7 +60,7 @@ template:
 
           {% set ns = namespace(hourly_data=[]) %}
           {% for h in state_attr('sensor.omie_spot_price_pt', 'tomorrow_hours') -%}
-            {% set TAR = 36.5 if h.date().isoformat() < '2024-06-01' else 62.50 -%}
+            {% set TAR = 60.0 if h.date().isoformat() < '2025-06-01' else 60.00 -%}
 
             {% if None in [OMIE, CGS, Perdas, FA, k, TAR] %}
               {% set price=None %}

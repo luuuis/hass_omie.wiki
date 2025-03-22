@@ -12,7 +12,7 @@ template:
         {% set Perdas = 0.15 -%}
         {% set FA = 1.03 -%}
         {% set QTarifa = 14.79 -%}
-        {% set TAR = 36.5 if now().date().isoformat() < '2024-06-01' else 62.5 -%}
+        {% set TAR = 60.0 if now().date().isoformat() < '2025-06-01' else 60.0 -%}
         
         {{ ((OMIE)*(1 + Perdas)*FA + QTarifa + TAR) | round(2) }}
       attributes:
@@ -22,7 +22,7 @@ template:
         Perdas: "{{ 0.15 }}"
         FA: "{{ 1.03 }}"
         QTarifa: "{{ 14.79 }}"
-        TAR: "{{ 36.5 if now().date().isoformat() < '2024-06-01' else 62.5 }}"
+        TAR: "{{ 60.0 if now().date().isoformat() < '2025-06-01' else 60.0 }}"
         today_hours: >
             {% set Perdas = 0.15 -%}
             {% set FA = 1.03 -%}
@@ -30,7 +30,7 @@ template:
             
             {% set ns = namespace(hourly_data=[]) %}
             {% for h, OMIE in state_attr('sensor.omie_spot_price_pt', 'today_hours').items() -%}
-              {% set TAR = 36.5 if h.date().isoformat() < '2024-06-01' else 62.50 -%}
+              {% set TAR = 60.0 if h.date().isoformat() < '2025-06-01' else 60.00 -%}
           
               {% if OMIE == None %}
                 {% set price=OMIE %}
@@ -47,7 +47,7 @@ template:
 
             {% set ns = namespace(hourly_data=[]) %}
             {% for h, OMIE in state_attr('sensor.omie_spot_price_pt', 'tomorrow_hours').items() -%}
-              {% set TAR = 36.5 if h.date().isoformat() < '2024-06-01' else 62.50 -%}
+              {% set TAR = 60.0 if h.date().isoformat() < '2025-06-01' else 60.00 -%}
           
               {% if OMIE == None %}
                 {% set price=OMIE %}
